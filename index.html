@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Dónde estudiar, Gracie? Psicología, Trabajo Social y Psicología Clínica en Puebla</title>
+<meta name="description" content="Comparativo de escuelas presenciales y en línea para estudiar Psicología, Trabajo Social o Psicología Clínica desde Bella Vista, Puebla.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+  :root{
+    --bg:#fbf8f3; --paper:#ffffff; --ink:#2b2622; --muted:#6b625a; --line:#e6ddd1;
+    --accent:#8a4b6b; --accent-soft:#f4e8ee; --green:#3f7a5a; --green-soft:#e6f2ea;
+    --amber:#a8661b; --amber-soft:#fbf0e0; --red:#a33a3a; --red-soft:#f8e6e6; --blue:#33658a; --blue-soft:#e5eef5;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 "Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.25;color:#3a2230}
+  h1{font-size:clamp(2rem,5vw,3rem);margin:.2em 0}
+  h2{font-size:1.75rem;margin:0 0 .6em;padding-top:.4em}
+  h3{font-size:1.25rem;margin:.2em 0 .4em}
+  a{color:var(--accent)}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  header.hero{background:linear-gradient(160deg,#f4e8ee 0%,#fbf8f3 70%);border-bottom:1px solid var(--line);padding:48px 0 36px}
+  .hero p.lead{font-size:1.2rem;max-width:760px;color:#4a3f38}
+  nav.toc{position:sticky;top:0;z-index:1000;background:rgba(251,248,243,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 20px;white-space:nowrap}
+  nav.toc a{text-decoration:none;color:var(--ink);font-size:.92rem;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:#fff}
+  nav.toc a:hover{background:var(--accent-soft)}
+  section{padding:40px 0;border-bottom:1px solid var(--line)}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 24px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+  .grid{display:grid;gap:18px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+  .pick{border:2px solid var(--accent);background:linear-gradient(180deg,#fff, #fdf7fa)}
+  .pill{display:inline-block;font-size:.78rem;font-weight:600;padding:2px 10px;border-radius:99px;margin:0 4px 4px 0;vertical-align:middle}
+  .p-pres{background:var(--blue-soft);color:var(--blue)}
+  .p-line{background:var(--green-soft);color:var(--green)}
+  .p-mix{background:var(--amber-soft);color:var(--amber)}
+  .p-warn{background:var(--red-soft);color:var(--red)}
+  .p-ok{background:var(--green-soft);color:var(--green)}
+  .rank{font-family:Georgia,serif;font-size:2.2rem;color:var(--accent);float:right;line-height:1;margin-left:10px}
+  .note{background:var(--amber-soft);border:1px solid #ecd3ae;padding:14px 18px;border-radius:8px;margin:18px 0}
+  .key{background:var(--accent-soft);border:1px solid #e3c6d4;padding:14px 18px;border-radius:8px;margin:18px 0}
+  .ok{background:var(--green-soft);border:1px solid #c4dfcd;padding:14px 18px;border-radius:8px;margin:18px 0}
+  ul.tight li{margin:.25em 0}
+  .pros li::marker{content:"✓  ";color:var(--green)}
+  .cons li::marker{content:"✗  ";color:var(--red)}
+  #map{height:520px;border-radius:14px;border:1px solid var(--line)}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 0;font-size:.95rem;color:var(--muted)}
+  .dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+  .filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+  .filters button{font:inherit;font-size:.95rem;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:#fff;cursor:pointer}
+  .filters button[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+  table{border-collapse:collapse;width:100%;font-size:.95rem}
+  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f6efe6;font-weight:700;position:sticky;top:0;cursor:pointer;white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  tr.hi td{background:#fdf7fa}
+  .small{font-size:.88rem;color:var(--muted)}
+  .steps{counter-reset:s;list-style:none;padding:0}
+  .steps li{counter-increment:s;position:relative;padding:0 0 18px 56px}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center;font-family:Georgia,serif;font-size:1.2rem}
+  .route{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+  .route span{background:#fff;border:1px solid var(--line);padding:8px 14px;border-radius:10px}
+  .route b.arrow{color:var(--accent);font-size:1.3rem}
+  footer{padding:34px 0 60px;color:var(--muted);font-size:.9rem}
+  .sources li{margin:.3em 0;word-break:break-word}
+  @media print{nav.toc,#map{display:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="small" style="margin:0">Guía preparada para <b>Gracie Cobos</b> · actualizada en diciembre de 2026</p>
+    <h1>¿Dónde estudiar, Gracie?</h1>
+    <p class="lead">Una comparación de escuelas presenciales en Puebla y licenciaturas en línea para estudiar <b>Psicología</b>, <b>Psicología Clínica</b> o <b>Trabajo Social</b>, con la vista puesta en lo que importa: aprovechar tu experiencia en tanatología y poder <b>trabajar por tu cuenta</b>.</p>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Secciones">
+  <div class="wrap">
+    <a href="#recomendacion">⭐ Recomendación</a>
+    <a href="#carreras">Las 3 carreras</a>
+    <a href="#mapa">Mapa</a>
+    <a href="#tabla">Comparativo</a>
+    <a href="#escuelas">Escuela por escuela</a>
+    <a href="#linea">En línea</a>
+    <a href="#afines">Opciones afines</a>
+    <a href="#pasos">Qué hacer ahora</a>
+    <a href="#fuentes">Fuentes</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============ RECOMENDACIÓN ============ -->
+<section id="recomendacion">
+  <div class="wrap">
+    <h2>⭐ Lo que más te conviene</h2>
+
+    <div class="key">
+      <b>En pocas palabras:</b> estudia la <b>Licenciatura en Psicología</b>, de preferencia con enfoque clínico, y titúlate con <b>cédula profesional</b>. Es la única de las tres opciones que te permite poner un consultorio y dar atención psicológica por tu cuenta, y es donde tus diplomados de tanatología rinden más. Si te interesa más trabajar con familias, comunidades e instituciones que dar terapia, entonces Trabajo Social.
+    </div>
+
+    <div class="grid g3">
+      <div class="card pick">
+        <span class="rank">1</span>
+        <span class="pill p-pres">Presencial · vie y sáb</span>
+        <h3>CESTEM: Psicología Clínica</h3>
+        <p>Centro de Estudios Superiores Tercer Milenio. <b>Está en tu misma colonia</b> (a menos de 1 km), tiene horario <b>mixto de viernes y sábado</b> y la carrera es directamente de Psicología Clínica, en unos 4 años (12 cuatrimestres) con más de 240 horas de prácticas.</p>
+        <p class="small"><b>Condición:</b> antes de inscribirte pide por escrito el <b>número de RVOE</b> y verifícalo en la SEP. Es una escuela pequeña (unos 51 alumnos en 2022) y no publica costos ni su RVOE en la web.</p>
+      </div>
+      <div class="card">
+        <span class="rank">2</span>
+        <span class="pill p-line">En línea</span><span class="pill p-mix">Ejecutiva</span>
+        <h3>UNITEC: Psicología</h3>
+        <p>Si CESTEM no te convence o no tiene RVOE en regla. <b>En línea</b> estudias a tu ritmo, sin horario fijo, y empiezas cada dos meses. UNITEC abrió en 2026 un campus en <b>Blvd. 5 de Mayo</b>, muy cerca de tu casa, para trámites y apoyo. Son 3 a 4 años.</p>
+        <p class="small">Costo aproximado: unos $1,560 al mes en línea (cifra de terceros, sin confirmar), con becas de promoción de hasta 50%.</p>
+      </div>
+      <div class="card">
+        <span class="rank">3</span>
+        <span class="pill p-line">En línea</span><span class="pill p-ok">Casi gratis</span>
+        <h3>UNAM SUAyED: Psicología o Trabajo Social</h3>
+        <p>Es la opción <b>más barata y de más prestigio</b>: título UNAM con cédula, a distancia. Tiene sus requisitos: hay que aprobar un examen, que se presenta en CDMX, y tener <b>promedio de prepa de 7.0 o más</b>. La convocatoria para 2027 ya cerró, así que hay que esperar la siguiente.</p>
+        <p class="small">Examen: $490. Para alguien disciplinada, que no le molesta estudiar sola y no tiene prisa.</p>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card">
+        <span class="pill p-line">En línea</span>
+        <h3>Si eliges Trabajo Social: UPAEP Online</h3>
+        <p>Licenciatura 100% en línea con RVOE verificado, de una universidad poblana con buen nombre. Su plan incluye la materia <b>"Logoterapia y Tanatología"</b>, además de Orientación Familiar y Desarrollo Humano, que encajan con lo que ya sabes. Es cara: unos <b>$5,020 por materia</b> (precio de 2025), cerca de $220,000 la carrera completa según nuestra estimación.</p>
+      </div>
+      <div class="card">
+        <span class="pill p-ok">Ya mismo</span>
+        <h3>Mientras estudias: certifica tu tanatología</h3>
+        <p>La SEP, a través del CONOCER, tiene el estándar <b>EC1818 "Intervención y acompañamiento en procesos de pérdida y duelo"</b>. Es un certificado oficial que respalda lo que ya sabes, y con él puedes empezar a trabajar por tu cuenta en acompañamiento de duelo desde ahora, sin esperar 4 años.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>¿Por qué no recomendamos las grandes privadas (IBERO, UDLAP, Anáhuac)?</b> Son excelentes, pero sus licenciaturas son de tiempo completo, entre semana y en Cholula, y cuestan entre <b>$900,000 y $1,200,000</b> la carrera completa. Para la meta de autoemplearse no dan una ventaja que justifique ese gasto.
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAS 3 CARRERAS ============ -->
+<section id="carreras">
+  <div class="wrap">
+    <h2>Las 3 carreras, explicadas</h2>
+    <div class="grid g3">
+      <div class="card">
+        <h3>🧠 Psicología</h3>
+        <p>Estudia la mente y la conducta: evaluación, diagnóstico, orientación y psicoterapia, entre otras cosas. Dura de 4 a 4.5 años. Casi todos los planes tienen un área clínica.</p>
+        <p><b>Para trabajar por tu cuenta:</b> con título y <b>cédula</b> puedes dar consulta psicológica, acompañamiento de duelo con respaldo profesional, talleres, grupos y atención a adultos mayores y familias.</p>
+        <p class="small">La que más se complementa con la tanatología.</p>
+      </div>
+      <div class="card">
+        <h3>🩺 Psicología Clínica</h3>
+        <p>Es Psicología con enfoque en salud mental: diagnóstico y tratamiento. En México <b>existe de dos formas</b>: como <b>licenciatura</b> con ese nombre (CESTEM, UDLAP) o como <b>maestría o especialidad</b> después de estudiar Psicología general.</p>
+        <p><b>Para trabajar por tu cuenta:</b> es la base más directa para ser terapeuta. Una licenciatura "Clínica" y una de Psicología general dan la <b>misma cédula de psicóloga</b>.</p>
+      </div>
+      <div class="card">
+        <h3>🤝 Trabajo Social</h3>
+        <p>Estudia cómo intervenir con personas, familias y comunidades: gestión de apoyos, orientación familiar, estudios socioeconómicos y trabajo en hospitales, asilos y asociaciones. Dura alrededor de 4 años.</p>
+        <p><b>Para trabajar por tu cuenta:</b> peritajes y estudios socioeconómicos, orientación familiar y proyectos con asociaciones. <b>No habilita para dar psicoterapia.</b></p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:28px">El camino hacia "psicóloga clínica"</h3>
+    <div class="route">
+      <span>Prepa (✓ ya la tienes)</span><b class="arrow">→</b>
+      <span>Licenciatura en Psicología o Psicología Clínica (≈4 años)</span><b class="arrow">→</b>
+      <span>Título y <b>cédula profesional</b></span><b class="arrow">→</b>
+      <span>Consultorio propio</span><b class="arrow">→</b>
+      <span class="small">(opcional) Maestría en Psicoterapia o Psicología Clínica</span>
+    </div>
+
+    <div class="key">
+      <b>Lo legal, en claro:</b> la Ley General de Salud (art. 79) pide título y cédula para ejercer como psicóloga. Con tus <b>diplomados de tanatología</b> puedes hacer <b>acompañamiento tanatológico</b>: grupos de duelo, talleres y orientación a familias. Lo que no puedes es anunciarte como "psicóloga" o "psicoterapeuta", ni diagnosticar o tratar trastornos. Por eso la licenciatura te abre puertas que hoy tienes cerradas.
+    </div>
+    <div class="note">
+      <b>¿Puedo titularme por experiencia (Acuerdo 286 / CENEVAL)?</b> No. La SEP no incluye Psicología ni Trabajo Social, y excluye expresamente las carreras del área de la salud. Hay que estudiar la licenciatura completa.
+    </div>
+    <div class="ok">
+      <b>¿Y la edad?</b> Ninguna de las convocatorias que revisamos tiene límite de edad. Lo que piden es el <b>certificado de bachillerato con validez oficial</b>: revisa que el tuyo de Tecmilenio esté en regla y cuál fue tu promedio. Terminarías alrededor de los 64 o 65 años, con muchos años por delante para ejercer.
+    </div>
+  </div>
+</section>
+
+<!-- ============ MAPA ============ -->
+<section id="mapa">
+  <div class="wrap">
+    <h2>🗺️ Mapa: qué te queda cerca</h2>
+    <p>La casa está en Bella Vista. Toca cada marcador para ver la escuela, la carrera y la distancia aproximada en línea recta. Por calle siempre es un poco más.</p>
+    <div id="map" role="region" aria-label="Mapa de escuelas en Puebla"></div>
+    <div class="legend">
+      <span><i class="dot" style="background:#8a4b6b"></i>Casa</span>
+      <span><i class="dot" style="background:#3f7a5a"></i>Recomendada</span>
+      <span><i class="dot" style="background:#33658a"></i>Otra opción presencial</span>
+      <span><i class="dot" style="background:#a8661b"></i>Sede de un programa en línea o mixto</span>
+      <span><i class="dot" style="background:#9a9a9a"></i>Sin verificar</span>
+    </div>
+    <p class="small">Las ubicaciones salen de OpenStreetMap. La casa, UNITEC Puebla, BUAP San Jerónimo e In-Vía son aproximadas (±200–500 m).</p>
+  </div>
+</section>
+
+<!-- ============ TABLA ============ -->
+<section id="tabla">
+  <div class="wrap">
+    <h2>📋 Comparativo de todas las opciones</h2>
+    <div class="filters" role="group" aria-label="Filtrar">
+      <button data-f="todas" aria-pressed="true">Todas</button>
+      <button data-f="Psicología" aria-pressed="false">Psicología</button>
+      <button data-f="Psicología Clínica" aria-pressed="false">Psicología Clínica</button>
+      <button data-f="Trabajo Social" aria-pressed="false">Trabajo Social</button>
+      <button data-f="presencial" aria-pressed="false">Presencial</button>
+      <button data-f="en línea" aria-pressed="false">En línea</button>
+    </div>
+    <div class="tbl">
+      <table id="t">
+        <thead><tr>
+          <th data-k="escuela">Escuela</th><th data-k="carrera">Carrera</th><th data-k="modalidad">Modalidad</th>
+          <th data-k="duracion">Duración</th><th data-k="costo">Costo aprox.</th><th data-k="dist">Distancia</th><th data-k="validez">Validez oficial</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="small">Toca un encabezado para ordenar. Los costos son orientativos (2025–2026) y cambian cada periodo: confírmalos siempre con la escuela.</p>
+  </div>
+</section>
+
+<!-- ============ ESCUELAS ============ -->
+<section id="escuelas">
+  <div class="wrap">
+    <h2>🏫 Escuela por escuela (presenciales en Puebla)</h2>
+    <div class="grid g2" id="fichas"></div>
+  </div>
+</section>
+
+<!-- ============ EN LÍNEA ============ -->
+<section id="linea">
+  <div class="wrap">
+    <h2>💻 Opciones 100% en línea</h2>
+    <p>Las ventajas son que no hay traslados, no hay horario fijo y casi todas cuestan menos. La desventaja es que exigen disciplina y manejar la computadora con soltura. Además, las prácticas de Psicología y Trabajo Social casi siempre son presenciales en algún momento.</p>
+    <div class="grid g2" id="fichasLinea"></div>
+  </div>
+</section>
+
+<!-- ============ AFINES ============ -->
+<section id="afines">
+  <div class="wrap">
+    <h2>🌱 Opciones afines a tu perfil de tanatóloga</h2>
+    <p>No son las tres que buscabas, pero encajan con tu experiencia y también sirven para trabajar por tu cuenta.</p>
+    <div class="grid g2">
+      <div class="card">
+        <span class="pill p-ok">Oficial · rápido</span>
+        <h3>Certificación CONOCER EC1818: pérdida y duelo</h3>
+        <p>Es un estándar de competencia de la SEP, publicado en 2026. Cubre la valoración inicial, la voluntad anticipada, la <b>canalización</b> a otros profesionales y la confidencialidad. No es una carrera: certifica lo que ya sabes hacer. Es lo más rápido para respaldar tu trabajo actual.</p>
+        <p class="small">Pendiente de confirmar: si pide escolaridad mínima (normalmente no). Busca un centro evaluador en el portal RENEC del CONOCER.</p>
+      </div>
+      <div class="card">
+        <span class="pill p-pres">Presencial</span>
+        <h3>Licenciatura en Gerontología</h3>
+        <p>Trata sobre el cuidado y el acompañamiento de adultos mayores, con mucha demanda y buena salida para trabajar por tu cuenta (asesoría a familias, cuidados, residencias). La da la <b>BUAP</b> en su Facultad de Enfermería (plan 2024) y la <b>Universidad Autónoma de Tlaxcala</b>. La UNAM tiene "Desarrollo Comunitario para el Envejecimiento" en Tlaxcala.</p>
+      </div>
+      <div class="card">
+        <span class="pill p-line">En línea</span><span class="pill p-warn">Verificar RVOE</span>
+        <h3>Licenciatura en Tanatología (UNEM)</h3>
+        <p>La Universidad Empresarial de México anuncia una licenciatura en Tanatología 100% en línea, en 6 cuatrimestres. <b>No pudimos verificar su RVOE.</b> Si te interesa, pide el número y búscalo en la lista oficial de la SEP antes de pagar nada. Ojo: aunque tenga RVOE, no da cédula de psicóloga.</p>
+      </div>
+      <div class="card">
+        <span class="pill p-line">En línea</span><span class="pill p-ok">Muy económica</span>
+        <h3>UVEG: Ciencias del Comportamiento Humano</h3>
+        <p>De la Universidad Virtual de Guanajuato, pública. Puedes inscribirte cualquier día del año y llevas una materia por mes, a unos <b>$335 al mes</b>. Tiene un área de "Florecimiento Humano". <b>No es Psicología</b>: no te habilita para dar terapia, pero sí para talleres y desarrollo humano.</p>
+      </div>
+      <div class="card">
+        <span class="pill p-line">En línea</span><span class="pill p-ok">Gratis</span>
+        <h3>UnADM: Desarrollo Comunitario / Promoción de la Salud</h3>
+        <p>Es la universidad pública a distancia de la SEP, gratuita y con cédula. No tiene Psicología ni Trabajo Social, pero Desarrollo Comunitario se le parece mucho a Trabajo Social. La convocatoria suele abrir a mediados de año.</p>
+      </div>
+      <div class="card">
+        <span class="pill p-mix">Mixta</span>
+        <h3>UANL: Trabajo Social y Desarrollo Humano</h3>
+        <p>La Universidad Autónoma de Nuevo León tiene esta licenciatura en modalidad mixta en línea. Combina Trabajo Social con Desarrollo Humano, muy afín a la tanatología. Habría que confirmar si acepta alumnos de otros estados y cuántas sesiones presenciales pide.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PASOS ============ -->
+<section id="pasos">
+  <div class="wrap">
+    <h2>✅ Qué hacer ahora</h2>
+    <ol class="steps">
+      <li><b>Reunir documentos:</b> certificado de prepa de Tecmilenio (el original, con validez oficial), acta de nacimiento, CURP, INE y comprobante de domicilio. Anota tu <b>promedio</b>, porque para la UNAM necesitas 7.0 o más.</li>
+      <li><b>Visitar CESTEM</b> (está a pasos de casa: Primera Calle del Cadete Vicente Suárez 2103, Bella Vista; tel. 222 723 5680) y preguntar lo que viene en la lista de abajo.</li>
+      <li><b>Pedir informes a UNITEC Puebla</b> (Blvd. 5 de Mayo 2510; 800 786 4832) sobre Psicología en línea y ejecutiva, con el costo total por escrito.</li>
+      <li><b>Si te inclinas por Trabajo Social:</b> escribir a online@upaep.mx (tel. 222 967 0371, ext. 7542) y preguntar por becas o descuentos por convenio.</li>
+      <li><b>Vigilar la convocatoria UNAM SUAyED 2027</b> en la página de la DGAE-UNAM (la de este ciclo fue en octubre).</li>
+      <li><b>En paralelo:</b> buscar un centro evaluador del <b>EC1818</b> para certificar tu tanatología.</li>
+      <li><b>Sacar tu credencial INAPAM</b> (gratis desde los 60) y preguntar en cada escuela si dan descuento. No es obligatorio para ellas, pero algunas lo hacen.</li>
+    </ol>
+
+    <div class="card">
+      <h3>Preguntas para hacer en cada escuela</h3>
+      <ul class="tight">
+        <li>¿Cuál es el <b>número de RVOE</b> de esta carrera y quién lo otorgó (SEP federal o SEP Puebla)? <a href="https://www.sirvoes.sep.gob.mx/" target="_blank" rel="noopener">Verifícalo aquí (SIRVOES)</a>.</li>
+        <li>¿Al terminar me dan <b>título y cédula profesional</b>? ¿Cuánto cuesta titularse?</li>
+        <li>¿Cuánto cuesta <b>la carrera completa</b>: inscripción, colegiaturas, reinscripciones, seguros y titulación?</li>
+        <li>¿Qué becas hay para adultos que trabajan o para adultos mayores? ¿Aceptan la credencial INAPAM?</li>
+        <li>¿Dónde y cuándo se hacen las <b>prácticas</b> y el <b>servicio social</b>? ¿Se pueden hacer en Puebla?</li>
+        <li>¿Me pueden <b>revalidar o tomar en cuenta mis diplomados</b> de tanatología?</li>
+        <li>¿Cuántos alumnos egresan y se titulan cada año?</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FUENTES ============ -->
+<section id="fuentes">
+  <div class="wrap">
+    <h2>📚 Fuentes consultadas (diciembre 2026)</h2>
+    <ul class="sources small">
+      <li>CESTEM: <a href="https://cestem.mx/">cestem.mx</a> · <a href="https://cestem.mx/reglamento/reglamento.pdf">Reglamento</a> · <a href="https://www.economia.gob.mx/datamexico/es/profile/institution/centro-de-estudios-superiores-tercer-milenio">DataMéxico</a></li>
+      <li>UPAEP: <a href="https://upaep.mx/images/oferta_educativa/licenciaturas/pdf/Psicologia.pdf">Plan Psicología</a> · <a href="https://upaep.mx/images/oferta_educativa/online/pdf/licenciatura/PLANEstudiosL_TrabajoSocial.pdf">Plan Trabajo Social Online</a> · <a href="https://upaep.mx/images/normatividad_politicas/Precios_Primavera2025.pdf">Precios 2025</a> · <a href="https://upaep.mx/images/oferta_educativa/licenciaturas/manuales/2026/Guia_REinscripcion_otono_2026.pdf">Guía reinscripción otoño 2026</a></li>
+      <li>UNITEC: <a href="https://www.unitec.mx/licenciatura-en-psicologia/">Licenciatura en Psicología</a> · <a href="https://www.unitec.mx/campus-puebla/">Campus Puebla</a></li>
+      <li>BUAP: <a href="https://admision.buap.mx/">Admisión</a> · <a href="https://admision.buap.mx/sites/default/files/Admision_2026/0.Documentos/Cupos_otono_2026.pdf">Lugares otoño 2026</a></li>
+      <li>UVP: <a href="https://www.uvp.mx/psicologia">Psicología</a> · <a href="https://www.uvp.mx/cuotas">Cuotas</a></li>
+      <li>IEU: <a href="https://ieu.edu.mx/oferta-academica/licenciaturas/psicologia/">Psicología</a></li>
+      <li>IBERO Puebla: <a href="https://www.iberopuebla.mx/licenciaturas/psicologia">Psicología</a> · <a href="https://www.iberopuebla.mx/admisiones/licenciaturas/costos">Costos</a></li>
+      <li>UDLAP: <a href="https://www.udlap.mx/ofertaacademica/default.aspx?cveCarrera=LPA">Psicología Clínica</a> · <a href="https://www.udlap.mx/pagosycolegiaturas/pagosnuevoingreso">Pagos</a></li>
+      <li>Anáhuac Puebla: <a href="https://puebla.anahuac.mx/licenciaturas/oferta-educativa?escuela=psicologia">Psicología</a></li>
+      <li>UVM: <a href="https://mextudia.com/universidades/uvm/licenciatura-en-psicologia/">Psicología (Mextudia)</a></li>
+      <li>In-Vía: <a href="https://www.economia.gob.mx/datamexico/es/profile/institution/escuela-de-licenciatura-en-trabajo-social-in-via">DataMéxico</a></li>
+      <li>UNAM SUAyED: <a href="https://expansion.mx/carrera/2026/10/05/convocatoria-unam-fechas-costo-examen-requisitos-ingresar">Convocatoria 2026 (Expansión)</a> · <a href="https://entsadistancia.unam.mx/ents/images/PDF/2026-1/Nuevo_ingreso_2026-1.pdf">ENTS a distancia</a> · <a href="https://www.gaceta.unam.mx/acredita-trabajo-social-modalidades-abierta-y-a-distancia/">Acreditación TS</a></li>
+      <li>UTEL: <a href="https://cmsutel.s3.us-east-1.amazonaws.com/Utel_MX_Fichas_Tecnicas_Programas_Ejecutivos_Lic_Psicologia_acde689bfe.pdf">Ficha técnica Psicología</a> · UIC: <a href="https://enlinea.uic.mx/licenciaturas-en-linea/BROCHURE-PSICOLOGIA.pdf">Folleto Psicología en línea</a></li>
+      <li>UVEG: <a href="https://uveg.edu.mx/images/oferta/FOLLETO_LIC_CCH_25.pdf">Ciencias del Comportamiento Humano</a> · UnADM: <a href="https://www.unadmexico.mx/">unadmexico.mx</a></li>
+      <li>CONOCER EC1818: <a href="https://www.conocer.gob.mx/contenido/publicaciones_dof/2026/segunda_so/EC1818.pdf">Estándar</a> · <a href="https://conocer.gob.mx/renec-registro-nacional-estandares-competencia/">RENEC</a></li>
+      <li>Acuerdo 286: <a href="https://dgair.sep.gob.mx/storage/recursos/acuerdo_286/perfiles_aut_2025.pdf">Perfiles autorizados 2025 (SEP)</a> · Ley General de Salud art. 79: <a href="https://mley.mx/LGS/articulo/79/">texto</a></li>
+      <li>Maestría en Psicoterapia IBERO Puebla: <a href="https://www.iberopuebla.mx/sites/default/files/2025-12/Convocatoria%20Maestr%C3%ADa%20en%20Psicoterapia%20OT2026.pdf">Convocatoria</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Esta guía es informativa. Costos, fechas y planes cambian cada periodo: confírmalo todo directamente con cada escuela antes de inscribirte o pagar. Mapa © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+const CASA = [19.0294, -98.1949];
+
+// tipo: rec (recomendada), pres (presencial), linea (sede de programa en línea/mixto), nover (sin verificar)
+const ESCUELAS = [
+  {id:"cestem", escuela:"CESTEM (Centro de Estudios Superiores Tercer Milenio)", corto:"CESTEM", carrera:"Psicología Clínica", modalidad:"presencial", horario:"Viernes y sábado (también matutino o vespertino)", duracion:"12 cuatrimestres (≈4 años)", costo:"No publicado: pedir informes", validez:"RVOE por confirmar", tipo:"rec", ll:[19.03463,-98.20029],
+   dir:"1a Calle del Cadete Vicente Suárez 2103, Col. Bella Vista", tel:"222 723 5680", url:"https://cestem.mx/",
+   pros:["La más cercana: en tu misma colonia","Horario de viernes y sábado","La carrera es directamente clínica, con más de 240 h de prácticas","Grupos pequeños, atención personal"],
+   cons:["No publica RVOE ni costos: hay que verificarlos","Institución muy pequeña, poco conocida","Instalaciones y biblioteca limitadas"]},
+  {id:"unitec", escuela:"UNITEC (Campus Puebla y en línea)", corto:"UNITEC", carrera:"Psicología", modalidad:"en línea / ejecutiva", horario:"En línea sin horario; la ejecutiva incluye fines de semana", duracion:"9–12 cuatrimestres (3–4 años)", costo:"≈ $1,560/mes en línea (no oficial)", validez:"RVOE SEP (Acuerdo 142, 1988)", tipo:"rec", ll:[19.0335,-98.1870], aprox:true,
+   dir:"Blvd. 5 de Mayo 2510, Col. Ladrillera de Benítez", tel:"800 786 4832", url:"https://www.unitec.mx/licenciatura-en-psicologia/",
+   pros:["Campus nuevo muy cerca de casa","En línea: estudias a tu ritmo","Seis fechas de inicio al año","Becas de promoción de hasta 50%"],
+   cons:["Costo oficial no publicado","No ofrece Trabajo Social","No está confirmado que la modalidad presencial exista en Puebla"]},
+  {id:"upaep-ts", escuela:"UPAEP Online", corto:"UPAEP Online", carrera:"Trabajo Social", modalidad:"en línea", horario:"Sin horario fijo (plataforma Canvas)", duracion:"15 periodos", costo:"$5,020/materia (≈$220,000 total)", validez:"RVOE SEP-SES/21/114/04/2059/2017 ✓", tipo:"linea", ll:[19.0485,-98.2166],
+   dir:"21 Sur 1103, Barrio de Santiago (sede central)", tel:"222 967 0371 ext. 7542", url:"https://upaep.mx/online",
+   pros:["RVOE verificado","Incluye la materia «Logoterapia y Tanatología»","Universidad poblana reconocida","100% en línea"],
+   cons:["Cara para ser en línea","No hay Psicología en línea en UPAEP"]},
+  {id:"upaep-ps", escuela:"UPAEP", corto:"UPAEP", carrera:"Psicología", modalidad:"presencial", horario:"Escolarizado entre semana", duracion:"9 semestres (≈4.5 años)", costo:"$18,300 de prepago + $2,216 por unidad", validez:"RVOE SEP-SES/21/114/04/2080/2017 ✓", tipo:"pres", ll:[19.0485,-98.2166],
+   dir:"21 Sur 1103, Barrio de Santiago", tel:"222 229 9400 ext. 7437", url:"https://upaep.mx/images/oferta_educativa/licenciaturas/pdf/Psicologia.pdf",
+   pros:["Materias de «Intervención Hospitalaria y Tanatología», Psicogerontología y Emprendimiento","Prestigio en Puebla","A unos 2.8 km"],
+   cons:["Horario diurno de tiempo completo, con jóvenes de 18 años","Sin versión ejecutiva ni sabatina","Costo total alto"]},
+  {id:"buap", escuela:"BUAP – Facultad de Psicología", corto:"BUAP", carrera:"Psicología", modalidad:"presencial", horario:"Escolarizado entre semana", duracion:"≈4.5 años", costo:"Cuotas de universidad pública (examen $750)", validez:"Universidad pública autónoma ✓", tipo:"pres", ll:[19.0410,-98.1960], aprox:true,
+   dir:"Edificio San Jerónimo, 3 Oriente 403, Centro Histórico", tel:"", url:"https://admision.buap.mx/",
+   pros:["Muy barata","Muy cerca (centro)","Título de prestigio"],
+   cons:["Examen de admisión muy competido","Solo entre semana; no hay Psicología a distancia","No tiene Trabajo Social"]},
+  {id:"uvp", escuela:"Universidad del Valle de Puebla (UVP)", corto:"UVP", carrera:"Psicología", modalidad:"presencial", horario:"Escolarizado", duracion:"8 semestres", costo:"$31,400/semestre (≈$251,000 total)", validez:"RVOE 20240265", tipo:"pres", ll:[19.0182,-98.2160],
+   dir:"3 Sur 5759, Col. El Cerrito", tel:"", url:"https://www.uvp.mx/psicologia",
+   pros:["La privada más barata de las presenciales","Tiene centro de atención psicológica","A unos 2.5 km"],
+   cons:["Sin horario ejecutivo","Próximo inicio en agosto de 2027"]},
+  {id:"ieu", escuela:"IEU (Instituto de Estudios Universitarios)", corto:"IEU", carrera:"Psicología", modalidad:"mixta", horario:"Mixta: «establece tu horario»", duracion:"9–10 cuatrimestres", costo:"≈ $12,000/cuatrimestre (no oficial)", validez:"RVOE 20250919", tipo:"linea", ll:[19.0528,-98.2116],
+   dir:"4 Poniente 1901-A, Col. San Matías", tel:"", url:"https://ieu.edu.mx/oferta-academica/licenciaturas/psicologia/",
+   pros:["Pensada para adultos que trabajan","Becas de hasta 60%"],
+   cons:["Mayormente en línea","Costo y vigencia del RVOE por confirmar"]},
+  {id:"ibero", escuela:"IBERO Puebla", corto:"IBERO", carrera:"Psicología", modalidad:"presencial", horario:"Escolarizado entre semana", duracion:"8 semestres", costo:"$2,850/crédito (≈$986,000 total)", validez:"Decreto presidencial 1981 ✓", tipo:"pres", ll:[19.0318,-98.2425],
+   dir:"Blvd. del Niño Poblano 2901, San Andrés Cholula", tel:"", url:"https://www.iberopuebla.mx/licenciaturas/psicologia",
+   pros:["Excelente nivel, prácticas desde el primer semestre y Cámara Gesell","Tiene Maestría en Psicoterapia para después"],
+   cons:["Muy cara","Tiempo completo, en Cholula"]},
+  {id:"udlap", escuela:"UDLAP", corto:"UDLAP", carrera:"Psicología Clínica", modalidad:"presencial", horario:"Escolarizado (folleto dice «mixta»)", duracion:"8 semestres", costo:"$4,120/unidad (≈$1,240,000 total)", validez:"Validez SEP", tipo:"pres", ll:[19.0545,-98.2850],
+   dir:"Ex Hacienda Santa Catarina Mártir, San Andrés Cholula", tel:"", url:"https://www.udlap.mx/ofertaacademica/default.aspx?cveCarrera=LPA",
+   pros:["Licenciatura específica en Psicología Clínica","Gran prestigio"],
+   cons:["La más cara","La más lejana (≈10 km)"]},
+  {id:"anahuac", escuela:"Anáhuac Puebla", corto:"Anáhuac", carrera:"Psicología", modalidad:"presencial", horario:"Escolarizado", duracion:"8 semestres", costo:"No publicado (alto)", validez:"RVOE no publicado en la página", tipo:"pres", ll:[19.0211,-98.2635],
+   dir:"Orión Norte 503, San Andrés Cholula", tel:"", url:"https://puebla.anahuac.mx/licenciaturas/oferta-educativa?escuela=psicologia",
+   pros:["Tiene Maestría en Psicología Clínica para después"], cons:["Cara","Tiempo completo, en Cholula"]},
+  {id:"uvm", escuela:"UVM Campus Puebla", corto:"UVM", carrera:"Psicología", modalidad:"presencial", horario:"Presencial; la ejecutiva no se da en Puebla", duracion:"9 semestres", costo:"≈ $5,000/mes (no oficial)", validez:"Por confirmar", tipo:"pres", ll:[19.0366,-98.2669],
+   dir:"Camino Real a San Andrés Cholula 4002", tel:"", url:"https://mextudia.com/universidades/uvm/licenciatura-en-psicologia/",
+   pros:["Universidad grande y conocida"], cons:["Sin horario ejecutivo en Puebla","Lejos (≈7.6 km)"]},
+  {id:"invia", escuela:"Escuela de Trabajo Social In-Vía", corto:"In-Vía", carrera:"Trabajo Social", modalidad:"presencial", horario:"Sin datos", duracion:"Sin datos", costo:"Sin datos", validez:"Posible incorporación UNAM (sin verificar)", tipo:"nover", ll:[19.032,-98.208], aprox:true,
+   dir:"35 Poniente 115, Col. Chulavista", tel:"222 237 4271", url:"https://www.economia.gob.mx/datamexico/es/profile/institution/escuela-de-licenciatura-en-trabajo-social-in-via",
+   pros:["Única opción presencial de Trabajo Social cerca (≈1.5 km)"], cons:["Datos viejos: no sabemos si sigue abierta","Muy pequeña (15 alumnos en 2020)"]},
+];
+
+const LINEA = [
+  {escuela:"UNAM SUAyED (FES Iztacala / ENTS)", carrera:"Psicología y Trabajo Social", modalidad:"en línea", duracion:"9 semestres", costo:"Casi gratis (examen $490)", validez:"UNAM ✓ título y cédula", url:"https://expansion.mx/carrera/2026/10/05/convocatoria-unam-fechas-costo-examen-requisitos-ingresar",
+   pros:["La mejor relación costo-prestigio del país","Trabajo Social acreditada hasta 2031"], cons:["Examen presencial en CDMX y promedio mínimo de 7.0","Prácticas presenciales (confirmar si pueden hacerse en Puebla)","Convocatoria 2027 cerrada: esperar la siguiente"]},
+  {escuela:"UTEL", carrera:"Psicología (ejecutiva, con área clínica)", modalidad:"en línea", duracion:"≈4 años", costo:"≈ $2,500/mes (no oficial)", validez:"RVOE ESLI20111401 (Jalisco)", url:"https://cmsutel.s3.us-east-1.amazonaws.com/Utel_MX_Fichas_Tecnicas_Programas_Ejecutivos_Lic_Psicologia_acde689bfe.pdf",
+   pros:["100% en línea, con área clínica"], cons:["Costo total ≈ $110,000","Poco prestigio académico"]},
+  {escuela:"Universidad Intercontinental (UIC)", carrera:"Psicología", modalidad:"en línea", duracion:"Por confirmar", costo:"Por confirmar", validez:"RVOE 934120 (1993)", url:"https://enlinea.uic.mx/licenciaturas-en-linea/BROCHURE-PSICOLOGIA.pdf",
+   pros:["Universidad con tradición en psicología"], cons:["Costo no publicado"]},
+  {escuela:"UVEG", carrera:"Ciencias del Comportamiento Humano", modalidad:"en línea", duracion:"9 niveles", costo:"≈ $335/mes", validez:"Pública estatal (Guanajuato)", url:"https://uveg.edu.mx/images/oferta/FOLLETO_LIC_CCH_25.pdf",
+   pros:["Muy barata, te inscribes cualquier día"], cons:["No es Psicología: no da cédula de psicóloga"]},
+];
+
+const COLORS = {rec:"#3f7a5a", pres:"#33658a", linea:"#a8661b", nover:"#9a9a9a", casa:"#8a4b6b"};
+const MOD_PILL = m => m.includes("línea") ? (m.includes("ejecutiva")?'<span class="pill p-line">En línea</span><span class="pill p-mix">Ejecutiva</span>':'<span class="pill p-line">En línea</span>')
+  : m==="mixta" ? '<span class="pill p-mix">Mixta</span>' : '<span class="pill p-pres">Presencial</span>';
+
+function km(a,b){const R=6371,r=Math.PI/180,dLa=(b[0]-a[0])*r,dLo=(b[1]-a[1])*r;
+  const h=Math.sin(dLa/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
+ESCUELAS.forEach(e=>e.dist=km(CASA,e.ll));
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---- Mapa ---- */
+try{
+  const map = L.map("map",{scrollWheelZoom:false}).setView([19.035,-98.225],13);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
+  const pin = (c,big)=>L.divIcon({className:"",html:`<div style="width:${big?26:20}px;height:${big?26:20}px;border-radius:50%;background:${c};border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)"></div>`,iconSize:[big?26:20,big?26:20],iconAnchor:[big?13:10,big?13:10]});
+  L.marker(CASA,{icon:pin(COLORS.casa,true),zIndexOffset:1000}).addTo(map).bindPopup("<b>🏠 Casa</b><br>Col. Bella Vista (ubicación aproximada)");
+  L.circle(CASA,{radius:1000,color:COLORS.casa,weight:1,fillOpacity:.05,dashArray:"4"}).addTo(map);
+  const grupos={};
+  ESCUELAS.forEach(e=>{const k=e.ll.join();(grupos[k]=grupos[k]||[]).push(e);});
+  Object.values(grupos).forEach(g=>{
+    const tipo = g.some(e=>e.tipo==="rec")?"rec":g[0].tipo;
+    const html = g.map(e=>`<b>${esc(e.escuela)}</b><br>${esc(e.carrera)} · ${esc(e.modalidad)}<br>${esc(e.costo)}`).join("<hr style='margin:6px 0'>")
+      + `<br><b>≈ ${g[0].dist.toFixed(1)} km</b> de casa en línea recta${g[0].aprox?" (ubicación aproximada)":""}<br>${esc(g[0].dir)}`;
+    L.marker(g[0].ll,{icon:pin(COLORS[tipo])}).addTo(map).bindPopup(html).bindTooltip(g.map(e=>e.corto).join(" / "));
+  });
+}catch(err){document.getElementById("map").innerHTML="<p style='padding:20px'>No se pudo cargar el mapa. Revisa tu conexión.</p>";}
+
+/* ---- Tabla ---- */
+const filas = [...ESCUELAS.map(e=>({...e})), ...LINEA.map(e=>({...e, dist:null, tipo:"linea"}))];
+let filtro="todas", orden={k:"dist",asc:true};
+function render(){
+  const tb=document.querySelector("#t tbody");
+  let rs=filas.filter(r=> filtro==="todas" || (filtro==="presencial" ? r.modalidad==="presencial" : filtro==="en línea" ? /línea|mixta/.test(r.modalidad) : filtro==="Psicología" ? /^Psicología(?! Clínica)/.test(r.carrera)||/Psicología y/.test(r.carrera) : r.carrera.includes(filtro)));
+  rs.sort((a,b)=>{const x=a[orden.k],y=b[orden.k];if(x==null)return 1;if(y==null)return -1;return (typeof x==="number"?x-y:String(x).localeCompare(String(y)))*(orden.asc?1:-1);});
+  tb.innerHTML=rs.map(r=>`<tr class="${r.tipo==="rec"?"hi":""}"><td><b>${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.escuela)}</a>`:esc(r.escuela)}</b>${r.tipo==="rec"?' <span class="pill p-ok">recomendada</span>':""}</td><td>${esc(r.carrera)}</td><td>${MOD_PILL(r.modalidad)}</td><td>${esc(r.duracion)}</td><td>${esc(r.costo)}</td><td>${r.dist==null?"—":"≈ "+r.dist.toFixed(1)+" km"}</td><td>${esc(r.validez)}</td></tr>`).join("");
+}
+document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{filtro=b.dataset.f;document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));render();});
+document.querySelectorAll("#t th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;orden={k,asc:orden.k===k?!orden.asc:true};render();});
+render();
+
+/* ---- Fichas ---- */
+const ficha = e => `<div class="card">${MOD_PILL(e.modalidad)}${e.tipo==="rec"?'<span class="pill p-ok">Recomendada</span>':""}${e.tipo==="nover"?'<span class="pill p-warn">Sin verificar</span>':""}
+  <h3>${esc(e.escuela)}</h3>
+  <p style="margin:.2em 0"><b>${esc(e.carrera)}</b> · ${esc(e.duracion)}</p>
+  ${e.horario?`<p class="small" style="margin:.2em 0">🕒 ${esc(e.horario)}</p>`:""}
+  <p class="small" style="margin:.2em 0">💲 ${esc(e.costo)} · 📄 ${esc(e.validez)}</p>
+  ${e.dir?`<p class="small" style="margin:.2em 0">📍 ${esc(e.dir)}${e.dist!=null?` · ≈ ${e.dist.toFixed(1)} km`:""}${e.tel?` · ☎ ${esc(e.tel)}`:""}</p>`:""}
+  <div class="grid g2" style="gap:6px;margin-top:8px"><ul class="pros tight">${e.pros.map(p=>`<li>${esc(p)}</li>`).join("")}</ul><ul class="cons tight">${e.cons.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>
+  <a href="${esc(e.url)}" target="_blank" rel="noopener">Ver página oficial →</a></div>`;
+document.getElementById("fichas").innerHTML = ESCUELAS.filter(e=>e.id!=="upaep-ts").sort((a,b)=>a.dist-b.dist).map(ficha).join("");
+document.getElementById("fichasLinea").innerHTML = [ESCUELAS.find(e=>e.id==="upaep-ts"), ...LINEA.map(e=>({...e,dist:null}))].map(ficha).join("");
+</script>
+</body>
+</html>
