@@ -2,577 +2,661 @@
 <html lang="es-MX">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gracie: trabajar por tu cuenta como tanatóloga y dónde estudiar Psicología en Puebla</title>
-<meta name="description" content="Plan para trabajar por tu cuenta como tanatóloga y comparativo de escuelas presenciales y en línea para estudiar Psicología, Trabajo Social o Psicología Clínica desde Bella Vista, Puebla.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gracie, paso a paso: trabajar por tu cuenta y dónde estudiar</title>
+<meta name="description" content="Guía para Gracie: cómo trabajar por su cuenta como tanatóloga, en persona y en línea, y dónde estudiar Psicología o Trabajo Social en Puebla.">
+<meta name="theme-color" content="#173c33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=Young+Serif&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
-  :root{
-    --bg:#faf7f2; --paper:#ffffff; --ink:#241f1c; --muted:#5f5650; --line:#e4dacd;
-    --accent:#7c3f5e; --accent-soft:#f3e7ed; --green:#2f6b4c; --green-soft:#e4f1e8;
-    --amber:#94580f; --amber-soft:#fbf0de; --red:#9a3030; --red-soft:#f8e5e5; --blue:#2d5d80; --blue-soft:#e3edf5;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.6 "Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif}
-  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;color:#35202b}
-  h1{font-size:clamp(2.1rem,5.5vw,3.2rem);margin:.15em 0 .3em}
-  h2{font-size:clamp(1.6rem,3.6vw,2.1rem);margin:0 0 .5em}
-  h3{font-size:1.25rem;margin:.1em 0 .45em}
-  p{margin:.5em 0}
-  a{color:var(--accent);text-underline-offset:3px}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-  header.hero{background:linear-gradient(170deg,#f3e7ed 0%,#faf7f2 75%);border-bottom:1px solid var(--line);padding:44px 0 40px}
-  .hero p.lead{font-size:1.2rem;max-width:720px;color:#45393a}
-  .paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-top:26px}
-  .path{display:block;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:16px;padding:20px 22px;transition:border-color .15s,transform .15s}
-  .path:hover,.path:focus-visible{border-color:var(--accent);transform:translateY(-2px)}
-  .path .tag{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
-  .path b.t{display:block;font-family:Georgia,serif;font-size:1.35rem;margin:4px 0 6px;color:#35202b}
-  .path span.d{color:var(--muted);font-size:1rem}
-  .path.a{border-color:var(--green)} .path.a .tag{color:var(--green)}
-  nav.toc{position:sticky;top:0;z-index:1000;background:rgba(250,247,242,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-  nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px 20px;white-space:nowrap}
-  nav.toc a{text-decoration:none;color:var(--ink);font-size:.95rem;font-weight:600;padding:8px 14px;border-radius:10px}
-  nav.toc a:hover{background:var(--accent-soft)}
-  section{padding:48px 0;border-bottom:1px solid var(--line)}
-  .band{padding:30px 0 6px;border:0}
-  .band .wrap{border-left:6px solid var(--accent);padding-left:22px}
-  .band.a .wrap{border-color:var(--green)}
-  .eyebrow{font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0}
-  .band.a .eyebrow,.sec-a .eyebrow{color:var(--green)}
-  .intro{font-size:1.1rem;color:#45393a;max-width:760px}
-  .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
-  .grid{display:grid;gap:18px}
-  .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-  .g3{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
-  .pick{border:2px solid var(--accent)}
-  .price{font-family:Georgia,serif;font-size:1.5rem;color:var(--green);margin:.2em 0}
-  .price small{display:block;font-family:inherit;font-size:.85rem;color:var(--muted)}
-  section,.band,details{scroll-margin-top:64px}
-  .card p,.card li{font-size:1rem}
-  .card p.small{font-size:.9rem}
-  .pill{display:inline-block;font-size:.8rem;font-weight:700;padding:3px 10px;border-radius:99px;margin:0 4px 6px 0;vertical-align:middle}
-  .p-pres{background:var(--blue-soft);color:var(--blue)}
-  .p-line{background:var(--green-soft);color:var(--green)}
-  .p-mix{background:var(--amber-soft);color:var(--amber)}
-  .p-warn{background:var(--red-soft);color:var(--red)}
-  .p-ok{background:var(--green-soft);color:var(--green)}
-  .rank{font-family:Georgia,serif;font-size:2.2rem;color:var(--accent);float:right;line-height:1;margin-left:10px}
-  .note,.key,.ok{padding:16px 20px;border-radius:12px;margin:20px 0}
-  .note{background:var(--amber-soft);border:1px solid #ecd3ae}
-  .key{background:var(--accent-soft);border:1px solid #e3c6d4}
-  .ok{background:var(--green-soft);border:1px solid #c4dfcd}
-  .yesno{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin:10px 0}
-  .yesno ul{margin:.3em 0;padding-left:1.2em}
-  .yes{border-top:5px solid var(--green)} .no{border-top:5px solid var(--red)}
-  ul.tight li{margin:.3em 0}
-  .pros li::marker{content:"✓  ";color:var(--green)}
-  .cons li::marker{content:"✗  ";color:var(--red)}
-  .timeline{list-style:none;padding:0;margin:10px 0;position:relative}
-  .timeline>li{position:relative;padding:0 0 26px 34px;border-left:3px solid var(--green-soft);margin-left:10px}
-  .timeline>li:last-child{border-color:transparent}
-  .timeline>li::before{content:"";position:absolute;left:-11px;top:4px;width:19px;height:19px;border-radius:50%;background:var(--green);border:3px solid #fff;box-shadow:0 0 0 1px var(--green)}
-  .timeline .when{font-weight:700;color:var(--green);font-size:.95rem;text-transform:uppercase;letter-spacing:.05em}
-  .timeline ul{margin:.3em 0;padding-left:1.2em}
-  .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;align-items:start}
-  .calc label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:1rem}
-  .calc input{width:110px;font:inherit;font-size:1rem;padding:6px 10px;border:1px solid #cbbfb0;border-radius:8px;text-align:right}
-  .calc .out{background:var(--green-soft);border-radius:14px;padding:20px 22px}
-  .calc .big{font-family:Georgia,serif;font-size:2.2rem;color:var(--green);line-height:1.1}
-  .calc .row{display:flex;justify-content:space-between;padding:4px 0;font-size:1rem}
-  #map{height:500px;border-radius:14px;border:1px solid var(--line)}
-  .legend{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 0;font-size:.95rem;color:var(--muted)}
-  .dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
-  .filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
-  .filters button{font:inherit;font-size:.95rem;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:#fff;cursor:pointer}
-  .filters button[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
-  table{border-collapse:collapse;width:100%;font-size:.95rem}
-  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{background:#f5eee4;font-weight:700;position:sticky;top:0;cursor:pointer;white-space:nowrap}
-  tr:last-child td{border-bottom:0}
-  tr.hi td{background:#fbf5f8}
-  .small{font-size:.9rem;color:var(--muted)}
-  details.more{margin:22px 0;border:1px solid var(--line);border-radius:14px;background:#fff}
-  details.more>summary{cursor:pointer;padding:16px 22px;font-weight:700;font-size:1.1rem;list-style:none}
-  details.more>summary::before{content:"▸ ";color:var(--accent)}
-  details.more[open]>summary::before{content:"▾ "}
-  details.more>.inner{padding:0 22px 22px}
-  .steps{counter-reset:s;list-style:none;padding:0}
-  .steps li{counter-increment:s;position:relative;padding:0 0 18px 56px}
-  .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center;font-family:Georgia,serif;font-size:1.2rem}
-  .steps.a li::before{background:var(--green)}
-  .route{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
-  .route span{background:#fff;border:1px solid var(--line);padding:8px 14px;border-radius:10px}
-  .route b.arrow{color:var(--accent);font-size:1.3rem}
-  footer{padding:34px 0 60px;color:var(--muted);font-size:.9rem}
-  .sources li{margin:.3em 0;word-break:break-word}
-  @media (max-width:600px){body{font-size:18px}.card{padding:18px}}
-  @media print{nav.toc,#map,.calc{display:none}details.more>.inner{display:block}}
+:root{
+  --jade-950:oklch(0.22 0.045 170);
+  --jade-900:oklch(0.28 0.055 170);
+  --jade-700:oklch(0.42 0.075 170);
+  --jade-500:oklch(0.58 0.08 170);
+  --jade-200:oklch(0.88 0.04 170);
+  --jade-100:oklch(0.945 0.022 170);
+  --bg:oklch(0.985 0.005 170);
+  --surface:oklch(1 0 0);
+  --ink:oklch(0.23 0.02 170);
+  --ink-2:oklch(0.38 0.02 170);
+  --line:oklch(0.88 0.015 170);
+  --apricot:oklch(0.83 0.1 58);
+  --apricot-100:oklch(0.95 0.035 62);
+  --apricot-ink:oklch(0.46 0.11 45);
+  --clay:oklch(0.5 0.15 28);
+  --clay-100:oklch(0.95 0.03 28);
+  --gold-100:oklch(0.95 0.05 90);
+  --gold-ink:oklch(0.45 0.09 80);
+  --r:18px;
+  --z-sticky:10; --z-nav:20; --z-toast:30;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.6 "Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif;padding-bottom:84px}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.9rem,6vw,2.8rem);color:var(--jade-900)}
+h3{font-size:1.35rem;color:var(--jade-900)}
+p{margin:.6em 0;text-wrap:pretty}
+a{color:var(--jade-700);text-underline-offset:3px;text-decoration-thickness:2px}
+b,strong{font-weight:800}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.lede{font-size:1.15rem;color:var(--ink-2);max-width:62ch}
+.small{font-size:.92rem;color:var(--ink-2)}
+:focus-visible{outline:3px solid var(--apricot-ink);outline-offset:3px;border-radius:6px}
+section{padding:clamp(56px,9vw,96px) 0;scroll-margin-top:20px}
+
+/* ---------- top bar (desktop) / bottom bar (phone) ---------- */
+.bar{position:fixed;z-index:var(--z-nav);left:0;right:0;bottom:0;background:var(--jade-950);padding:6px 4px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;box-shadow:0 -6px 24px oklch(0.2 0.04 170 / .25)}
+.bar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--jade-200);text-decoration:none;font-size:.72rem;font-weight:600;padding:6px 2px;border-radius:12px;min-height:56px;justify-content:center}
+.bar a svg{width:24px;height:24px}
+.bar a.on{color:#fff;background:oklch(1 0 0 / .1)}
+@media (min-width:900px){
+  body{padding-bottom:0}
+  .bar{top:0;bottom:auto;justify-content:center;gap:6px;padding:10px;box-shadow:none}
+  .bar a{flex:0 0 auto;flex-direction:row;gap:8px;font-size:.95rem;padding:8px 16px;min-height:0}
+  .bar a svg{width:20px;height:20px}
+  .hero{padding-top:110px!important}
+  section{scroll-margin-top:70px}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:var(--jade-900);color:#fff;padding:44px 0 0;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.hero .who{font-size:.95rem;color:var(--jade-200);margin:0 0 14px}
+.hero h1{font-size:clamp(2.5rem,9vw,4.6rem);color:#fff;max-width:12ch}
+.hero h1 em{font-style:normal;color:var(--apricot)}
+.hero .lede{color:oklch(0.92 0.02 170);margin-top:18px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 30px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 24px;border-radius:999px;font:inherit;font-weight:800;font-size:1.05rem;text-decoration:none;cursor:pointer;border:0;transition:transform .2s var(--ease),background .2s}
+.btn:active{transform:scale(.97)}
+.btn-main{background:var(--apricot);color:var(--jade-950)}
+.btn-main:hover{background:oklch(0.87 0.1 62)}
+.btn-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px oklch(1 0 0 / .4)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 2px #fff}
+.hero figure{margin:0;position:relative}
+.hero figure img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%);mask-image:linear-gradient(to bottom,transparent 0,#000 18%)}
+@media (min-width:900px){
+  .hero{display:grid;grid-template-columns:1fr 1fr;align-items:end;min-height:560px}
+  .hero .wrap{grid-column:1/-1;grid-row:1;padding-bottom:60px;max-width:1100px;width:100%}
+  .hero .wrap>*{max-width:520px}
+  .hero figure{grid-column:1/-1;grid-row:1;position:absolute;inset:0}
+  .hero figure img{height:100%;aspect-ratio:auto;object-position:right center;-webkit-mask-image:linear-gradient(to right,transparent 30%,#000 62%);mask-image:linear-gradient(to right,transparent 30%,#000 62%)}
+}
+.hero-in>*{animation:rise .9s var(--ease) both}
+.hero-in>*:nth-child(2){animation-delay:.08s}.hero-in>*:nth-child(3){animation-delay:.16s}.hero-in>*:nth-child(4){animation-delay:.24s}
+@keyframes rise{from{opacity:.001;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ---------- brújula ---------- */
+#brujula{background:var(--jade-100)}
+.quiz{margin-top:28px;display:grid;gap:22px}
+.q{background:var(--surface);border-radius:var(--r);padding:22px 22px 18px;box-shadow:0 1px 0 var(--line)}
+.q legend{font-weight:800;font-size:1.15rem;padding:0;margin-bottom:12px;display:flex;gap:12px;align-items:baseline}
+.q legend span{font-family:"Young Serif",serif;color:var(--jade-500);font-weight:400}
+.q fieldset{border:0;margin:0;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts label{position:relative;cursor:pointer}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts span{display:inline-flex;align-items:center;min-height:52px;padding:0 20px;border-radius:999px;border:2px solid var(--line);font-weight:600;transition:all .2s var(--ease);background:var(--bg)}
+.opts input:checked+span{background:var(--jade-900);border-color:var(--jade-900);color:#fff}
+.opts input:focus-visible+span{outline:3px solid var(--apricot-ink);outline-offset:3px}
+.result{margin-top:26px;background:var(--jade-900);color:#fff;border-radius:var(--r);padding:26px 24px;display:none}
+.result.show{display:block;animation:rise .6s var(--ease) both}
+.result h3{color:var(--apricot);font-size:1.6rem}
+.result ol{margin:14px 0 4px;padding-left:1.3em}
+.result li{margin:.55em 0}
+.result li::marker{font-family:"Young Serif",serif;color:var(--apricot)}
+.result a{color:var(--apricot)}
+.pending{margin-top:18px;color:var(--ink-2);font-weight:600}
+
+/* ---------- ruta ---------- */
+.route{margin-top:34px;display:grid;gap:0;position:relative}
+.stop{display:grid;grid-template-columns:56px 1fr;gap:16px;padding-bottom:26px;position:relative}
+.stop::before{content:"";position:absolute;left:27px;top:52px;bottom:0;width:3px;background:repeating-linear-gradient(var(--jade-200) 0 8px,transparent 8px 14px)}
+.stop:last-child::before{display:none}
+.stop .when{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--jade-100);color:var(--jade-900);font-weight:800;font-size:.78rem;text-align:center;line-height:1.1}
+.stop.now .when{background:var(--apricot);color:var(--jade-950)}
+.stop h3{font-size:1.3rem;margin-top:4px}
+.stop p{margin:.3em 0;color:var(--ink-2)}
+@media (min-width:900px){
+  .route{grid-template-columns:repeat(4,1fr);gap:20px}
+  .stop{grid-template-columns:1fr;gap:12px}
+  .stop::before{left:62px;right:-20px;top:27px;bottom:auto;width:auto;height:3px;background:repeating-linear-gradient(90deg,var(--jade-200) 0 8px,transparent 8px 14px)}
+}
+
+/* ---------- menú de precios ---------- */
+#ganar{background:var(--surface)}
+.menu{margin:30px 0 0;padding:0;list-style:none;border-top:2px solid var(--jade-900)}
+.menu li{padding:22px 0;border-bottom:1px solid var(--line)}
+.menu .top{display:flex;align-items:baseline;gap:10px}
+.menu .name{font-family:"Young Serif",serif;font-size:1.4rem;color:var(--jade-900)}
+.menu .dots{flex:1;border-bottom:2px dotted var(--jade-200);transform:translateY(-6px);min-width:20px}
+.menu .price{font-weight:800;font-size:1.25rem;color:var(--jade-700);white-space:nowrap}
+.menu p{margin:.35em 0 0;color:var(--ink-2)}
+@media(max-width:600px){.menu .top{flex-direction:column;align-items:flex-start;gap:4px}.menu .dots{display:none}.menu .price{font-size:1.4rem}}
+.menu .tag{display:inline-block;font-size:.8rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--apricot-100);color:var(--apricot-ink);margin-top:8px}
+
+.split{display:grid;gap:18px;margin-top:40px}
+@media(min-width:760px){.split{grid-template-columns:1fr 1fr}}
+.panel{border-radius:var(--r);padding:22px 24px}
+.panel h3{font-size:1.3rem;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.panel ul{margin:.4em 0 0;padding-left:1.15em}
+.panel li{margin:.4em 0}
+.panel.yes{background:var(--jade-100)}
+.panel.no{background:var(--clay-100)}
+.panel.no h3{color:var(--clay)}
+.icon{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-family:system-ui;font-weight:800;color:#fff;flex:none;font-size:1rem}
+.yes .icon{background:var(--jade-700)} .no .icon{background:var(--clay)}
+
+.alert{display:grid;gap:12px;margin-top:22px;background:var(--gold-100);border-radius:var(--r);padding:20px 22px}
+.alert b{color:var(--gold-ink)}
+.call{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 20px;border-radius:999px;background:var(--jade-900);color:#fff;text-decoration:none;font-weight:800;width:fit-content}
+
+.where{display:grid;gap:30px;margin-top:44px}
+@media(min-width:760px){.where{grid-template-columns:1fr 1fr}}
+.where ul{list-style:none;padding:0;margin:12px 0 0}
+.where li{padding:12px 0;border-top:1px solid var(--line)}
+.where li b{display:block;color:var(--jade-900)}
+
+/* ---------- en línea ---------- */
+#enlinea{background:var(--jade-950);color:oklch(0.93 0.015 170)}
+#enlinea h2,#enlinea h3{color:#fff}
+#enlinea .lede{color:oklch(0.85 0.02 170)}
+#enlinea a{color:var(--apricot)}
+.two-uses{display:grid;gap:16px;margin-top:28px}
+@media(min-width:760px){.two-uses{grid-template-columns:1fr 1fr}}
+.use{border-radius:var(--r);padding:20px 22px;background:oklch(1 0 0 / .06)}
+.use b{color:var(--apricot)}
+.lights{margin-top:36px;display:grid;gap:12px}
+.light{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;padding:18px 20px;border-radius:var(--r);background:oklch(1 0 0 / .05)}
+.light .chip{grid-row:1/3;align-self:start;font-size:.78rem;font-weight:800;padding:6px 12px;border-radius:999px;white-space:nowrap;min-width:108px;text-align:center}
+.chip.go{background:var(--apricot);color:var(--jade-950)}
+.chip.later{background:var(--jade-200);color:var(--jade-950)}
+.chip.show{background:oklch(1 0 0 / .15);color:#fff}
+.light h3{font-family:inherit;font-weight:800;font-size:1.1rem}
+.light p{margin:0;font-size:.98rem;color:oklch(0.85 0.02 170)}
+.light .nums{grid-column:2;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.92rem;margin-top:6px;color:#fff}
+.light .nums span b{color:var(--apricot)}
+@media(max-width:560px){.light{grid-template-columns:1fr}.light .chip{grid-row:auto;justify-self:start}.light .nums{grid-column:1}}
+
+.vs{margin-top:44px;display:grid;gap:16px}
+@media(min-width:760px){.vs{grid-template-columns:1fr 1fr}}
+.vs .use h3{font-size:1.4rem;margin-bottom:4px}
+.big{font-family:"Young Serif",serif;font-size:2.6rem;color:var(--apricot);line-height:1}
+.ideas{counter-reset:i;list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.ideas li{counter-increment:i;padding:18px 20px 18px 66px;position:relative;border-radius:var(--r);background:oklch(1 0 0 / .06)}
+.ideas li::before{content:counter(i);position:absolute;left:18px;top:16px;font-family:"Young Serif",serif;font-size:2rem;color:var(--apricot);line-height:1}
+.ideas b{color:#fff;display:block;font-size:1.08rem}
+.kit{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;padding:0;list-style:none}
+.kit li{padding:10px 16px;border-radius:999px;background:oklch(1 0 0 / .08);font-size:.95rem}
+.kit li b{color:var(--apricot)}
+.note-dark{margin-top:26px;padding:18px 20px;border-radius:var(--r);box-shadow:inset 0 0 0 2px oklch(1 0 0 / .18)}
+
+/* ---------- plan ---------- */
+.progress{display:flex;align-items:center;gap:14px;margin:22px 0 8px;font-weight:800;color:var(--jade-900)}
+.progress .track{flex:1;height:12px;border-radius:999px;background:var(--jade-100);overflow:hidden}
+.progress .fill{height:100%;width:100%;background:var(--jade-700);border-radius:999px;transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.phase{margin-top:30px}
+.phase h3{display:flex;gap:12px;align-items:baseline}
+.phase h3 small{font-family:"Atkinson Hyperlegible Next",sans-serif;font-size:.85rem;font-weight:800;color:var(--apricot-ink);text-transform:none}
+.checks{list-style:none;padding:0;margin:12px 0 0}
+.checks li{border-top:1px solid var(--line)}
+.checks label{display:grid;grid-template-columns:34px 1fr;gap:14px;padding:14px 4px;cursor:pointer;align-items:start}
+.checks input{appearance:none;-webkit-appearance:none;width:30px;height:30px;margin:0;border:2px solid var(--jade-500);border-radius:9px;display:grid;place-items:center;cursor:pointer;transition:background .2s var(--ease)}
+.checks input::after{content:"";width:9px;height:16px;border:solid #fff;border-width:0 4px 4px 0;transform:rotate(45deg) scale(0);transition:transform .25s var(--ease);margin-top:-4px}
+.checks input:checked{background:var(--jade-700);border-color:var(--jade-700)}
+.checks input:checked::after{transform:rotate(45deg) scale(1)}
+.checks input:checked+span{color:var(--ink-2);text-decoration:line-through;text-decoration-color:var(--jade-500)}
+
+/* ---------- calculadora ---------- */
+#calculadora{background:var(--jade-100)}
+.calc{display:grid;gap:22px;margin-top:28px}
+@media(min-width:900px){.calc{grid-template-columns:1.2fr 1fr;align-items:start}}
+.inputs{background:var(--surface);border-radius:var(--r);padding:8px 20px}
+.inputs h4{margin:18px 0 4px;font-size:.95rem;color:var(--apricot-ink);font-weight:800}
+.stepper{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.stepper .lbl{font-size:1rem;line-height:1.3}
+.stepper .ctl{display:flex;align-items:center;gap:6px;flex:none}
+.stepper button{width:46px;height:46px;border-radius:50%;border:2px solid var(--jade-200);background:var(--bg);font:inherit;font-size:1.4rem;font-weight:800;color:var(--jade-900);cursor:pointer;display:grid;place-items:center;line-height:1}
+.stepper button:active{background:var(--jade-200)}
+.stepper output{min-width:78px;text-align:center;font-weight:800;font-size:1.1rem}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--jade-200);background:var(--bg);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--jade-900);border-color:var(--jade-900);color:#fff}
+.out{background:var(--jade-900);color:#fff;border-radius:var(--r);padding:24px;position:sticky;top:90px}
+.out .k{font-size:.95rem;color:var(--jade-200)}
+.out .v{font-family:"Young Serif",serif;font-size:clamp(2.6rem,10vw,3.4rem);color:var(--apricot);line-height:1.05;margin:4px 0 14px}
+.out .row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid oklch(1 0 0 / .12);font-size:.98rem}
+.out .row b{white-space:nowrap}
+.bars{display:flex;height:14px;border-radius:999px;overflow:hidden;margin:6px 0 16px;background:oklch(1 0 0 / .12)}
+.bars i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--jade-200)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.out .small{color:var(--jade-200)}
+
+/* ---------- estudiar ---------- */
+#estudiar{background:var(--surface)}
+.answer{margin-top:24px;font-size:1.2rem;padding:22px 24px;border-radius:var(--r);background:var(--apricot-100)}
+.picks{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:0}
+.picks>li{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+.picks .n{font-family:"Young Serif",serif;font-size:2.4rem;color:var(--jade-500);line-height:1}
+.picks h3{font-size:1.35rem}
+.pill{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;margin:0 4px 6px 0;vertical-align:middle}
+.p-pres{background:oklch(0.94 0.03 240);color:oklch(0.4 0.09 245)}
+.p-line,.p-ok{background:var(--jade-100);color:var(--jade-700)}
+.p-mix{background:var(--apricot-100);color:var(--apricot-ink)}
+.p-warn{background:var(--clay-100);color:var(--clay)}
+.careers{display:grid;gap:14px;margin-top:40px}
+@media(min-width:760px){.careers{grid-template-columns:repeat(3,1fr)}}
+.career{padding:20px 22px;border-radius:var(--r);background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.career h3{font-size:1.25rem}
+.career .t{margin-top:10px;font-size:.95rem;padding-top:10px;border-top:1px dashed var(--line)}
+.facts{display:grid;gap:12px;margin-top:30px}
+.fact{padding:18px 20px;border-radius:var(--r);background:var(--jade-100)}
+.fact.warn{background:var(--gold-100)}
+details.more{margin-top:16px;border-radius:var(--r);background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+details.more>summary{cursor:pointer;padding:18px 22px;font-weight:800;font-size:1.08rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:60px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"+";font-size:1.6rem;color:var(--jade-700);transition:transform .25s var(--ease)}
+details.more[open]>summary::after{transform:rotate(45deg)}
+details.more>.inner{padding:0 22px 22px}
+#map{height:420px;border-radius:var(--r);margin-top:10px;z-index:0}
+.mlegend{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 0;font-size:.9rem;color:var(--ink-2)}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.filters button{font:inherit;font-size:.92rem;font-weight:600;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--jade-200);background:#fff;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--jade-900);color:#fff;border-color:var(--jade-900)}
+.tbl{overflow-x:auto;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--jade-100);font-weight:800;cursor:pointer;white-space:nowrap}
+tr.hi td{background:var(--apricot-100)}
+.card{background:#fff;border-radius:14px;padding:18px 20px;box-shadow:inset 0 0 0 1px var(--line)}
+.card h3{font-size:1.15rem;margin:.2em 0}
+.card p{font-size:.95rem}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.tight{margin:.3em 0;padding-left:1.1em;font-size:.92rem}
+.pros li::marker{content:"✓  ";color:var(--jade-700)}
+.cons li::marker{content:"✗  ";color:var(--clay)}
+
+/* ---------- lista / contactos ---------- */
+#lista{background:var(--bg)}
+.cols{display:grid;gap:30px;margin-top:20px}
+@media(min-width:860px){.cols{grid-template-columns:1fr 1fr}}
+.contacts{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.contacts a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:12px 18px;border-radius:var(--r);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;color:var(--ink)}
+.contacts a span b{display:block;color:var(--jade-900)}
+.contacts a span small{color:var(--ink-2);font-size:.88rem}
+.contacts a .ph{flex:none;width:46px;height:46px;border-radius:50%;background:var(--jade-900);color:#fff;display:grid;place-items:center}
+.contacts a.urgent .ph{background:var(--clay)}
+.qs{padding-left:1.2em}.qs li{margin:.5em 0}
+footer{background:var(--jade-950);color:var(--jade-200);padding:40px 0 60px;font-size:.92rem}
+footer a{color:var(--apricot)}
+.sources{padding-left:1.1em;font-size:.88rem}.sources li{margin:.35em 0;word-break:break-word}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+@media print{.bar,#map,.calc,.quiz{display:none}body{padding:0}details>.inner{display:block}}
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="wrap">
-    <p class="small" style="margin:0">Guía para <b>Gracie Cobos</b> · actualizada en diciembre de 2026</p>
-    <h1>Gracie, tienes dos caminos</h1>
-    <p class="lead">Tu meta es <b>trabajar por tu cuenta</b>. Con tus diplomados de tanatología ya puedes empezar este mes. Si además quieres dar terapia como psicóloga, necesitas una licenciatura. Los dos caminos se pueden hacer al mismo tiempo.</p>
-    <div class="paths">
-      <a class="path a" href="#autoempleo">
-        <span class="tag">Camino A · desde ya</span>
-        <b class="t">Trabajar por tu cuenta como tanatóloga</b>
-        <span class="d">Qué ofrecer, cuánto cobrar, dónde conseguir clientes y un plan de 90 días.</span>
-      </a>
-      <a class="path" href="#estudiar">
-        <span class="tag">Camino B · a 4 años</span>
-        <b class="t">Estudiar Psicología o Trabajo Social</b>
-        <span class="d">Escuelas cerca de casa y en línea, costos y cuál te conviene.</span>
-      </a>
+<nav class="bar" aria-label="Secciones">
+  <a href="#inicio" data-s="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
+  <a href="#ganar" data-s="ganar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg>Ganar ya</a>
+  <a href="#enlinea" data-s="enlinea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M10 9.5l4 2.5-4 2.5z"/></svg>En línea</a>
+  <a href="#estudiar" data-s="estudiar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>Estudiar</a>
+  <a href="#lista" data-s="lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Mi lista</a>
+</nav>
+
+<header class="hero" id="inicio" data-s="inicio">
+  <div class="wrap hero-in">
+    <p class="who">Para Gracie Cobos · diciembre de 2026</p>
+    <h1>Gracie, vamos <em>paso a paso</em>.</h1>
+    <p class="lede">Ya sabes acompañar a las personas en su duelo. Aquí está cómo convertir eso en tu trabajo: lo que puedes hacer desde este mes, lo que puedes hacer por internet y, si quieres, qué estudiar.</p>
+    <div class="cta">
+      <a class="btn btn-main" href="#brujula">Responde 3 preguntas</a>
+      <a class="btn btn-ghost" href="#ruta">Ver el camino completo</a>
     </div>
   </div>
+  <figure><img src="img/manos.webp" srcset="img/manos-800.webp 800w, img/manos.webp 1600w" sizes="100vw" alt="Ilustración: unas manos mayores sostienen con calma las manos de otra persona sobre una mesa de madera, junto a una taza de té." width="1600" height="900"></figure>
 </header>
-
-<nav class="toc" aria-label="Secciones">
-  <div class="wrap">
-    <a href="#autoempleo">A · Por tu cuenta</a>
-    <a href="#plan">Plan de 90 días</a>
-    <a href="#calculadora">Calculadora</a>
-    <a href="#estudiar">B · Estudiar</a>
-    <a href="#mapa">Mapa y escuelas</a>
-    <a href="#pasos">Qué hacer ahora</a>
-    <a href="#fuentes">Fuentes</a>
-  </div>
-</nav>
 
 <main>
 
-<div class="band a" id="autoempleo"><div class="wrap">
-  <p class="eyebrow">Camino A · puedes empezar este mes</p>
-  <h2 style="margin:0">Trabajar por tu cuenta como tanatóloga</h2>
-</div></div>
-
-<!-- ============ QUÉ OFRECER ============ -->
-<section class="sec-a" id="ofrecer" style="border:0;padding-top:24px">
+<!-- ============ BRÚJULA ============ -->
+<section id="brujula" data-s="inicio">
   <div class="wrap">
-    <p class="intro">No necesitas esperar a tener un título. Con tus diplomados puedes dar <b>acompañamiento tanatológico</b> de forma legal, siempre que no te presentes como psicóloga. Estos son tres servicios que puedes ofrecer ya:</p>
-
-    <div class="grid g3">
-      <div class="card">
-        <span class="pill p-ok">El principal</span>
-        <h3>Sesiones de acompañamiento en duelo</h3>
-        <p>Una persona o una familia, una hora, en consultorio, a domicilio o por videollamada.</p>
-        <p class="price">$400 a $500 <small>por sesión para empezar</small></p>
-        <p class="small">En Puebla, los tanatólogos de Doctoralia cobran entre $450 y $800. Empieza un poco abajo y sube cuando tengas recomendaciones.</p>
-      </div>
-      <div class="card">
-        <span class="pill p-ok">Rinde tu tiempo</span>
-        <h3>Grupo de duelo</h3>
-        <p>De 6 a 10 personas, una vez por semana o cada quince días, durante 6 a 8 sesiones. Puede ser en una parroquia, un salón o en línea.</p>
-        <p class="price">$150 a $250 <small>por persona por sesión (sugerencia)</small></p>
-        <p class="small">Con 8 personas a $200 ganas $1,600 por una sesión de dos horas.</p>
-      </div>
-      <div class="card">
-        <span class="pill p-ok">Para instituciones</span>
-        <h3>Pláticas y talleres</h3>
-        <p>"Cómo acompañar a alguien en duelo" para funerarias, asilos, escuelas, parroquias o empresas. También para cuidadores de enfermos.</p>
-        <p class="price">$1,500 a $3,000 <small>por taller de 2 horas (sugerencia)</small></p>
-        <p class="small">Una plática gratis en una parroquia o asilo te trae clientes para las sesiones.</p>
-      </div>
-    </div>
-
-    <h3 style="margin-top:34px">Lo que sí puedes hacer y lo que no</h3>
-    <div class="yesno">
-      <div class="card yes">
-        <b style="color:var(--green)">✓ Sí puedes</b>
-        <ul>
-          <li>Anunciarte como <b>tanatóloga</b> y ofrecer "acompañamiento en duelo".</li>
-          <li>Dar sesiones individuales, grupos y talleres.</li>
-          <li>Cobrar y dar factura (con tu RFC, ver abajo).</li>
-          <li>Recomendar a la persona con un psicólogo o médico cuando lo necesite.</li>
-        </ul>
-      </div>
-      <div class="card no">
-        <b style="color:var(--red)">✗ No puedes</b>
-        <ul>
-          <li>Decir que eres "psicóloga", "psicoterapeuta" o que das "terapia".</li>
-          <li>Diagnosticar ni tratar depresión, ansiedad u otros trastornos.</li>
-          <li>Recomendar medicamentos.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="note"><b>Si alguien habla de quitarse la vida</b> o lleva meses sin poder levantarse, canalízalo con un profesional de salud mental. La <b>Línea de la Vida</b> atiende gratis las 24 horas: <b>800 911 2000</b>. Tenla anotada siempre.</div>
+    <h2>¿Por dónde empiezo?</h2>
+    <p class="lede">Toca una respuesta en cada pregunta. Al final te digo qué hacer primero.</p>
+    <form class="quiz" id="quiz" onsubmit="return false">
+      <div class="q"><fieldset>
+        <legend><span>1</span>¿Quieres empezar a ganar dinero en los próximos tres meses?</legend>
+        <div class="opts">
+          <label><input type="radio" name="q1" value="si"><span>Sí, pronto</span></label>
+          <label><input type="radio" name="q1" value="calma"><span>Sin prisa</span></label>
+        </div>
+      </fieldset></div>
+      <div class="q"><fieldset>
+        <legend><span>2</span>¿Te animas a grabarte en video con el celular?</legend>
+        <div class="opts">
+          <label><input type="radio" name="q2" value="si"><span>Sí</span></label>
+          <label><input type="radio" name="q2" value="luego"><span>Más adelante</span></label>
+          <label><input type="radio" name="q2" value="no"><span>Prefiero no</span></label>
+        </div>
+      </fieldset></div>
+      <div class="q"><fieldset>
+        <legend><span>3</span>¿Te gustaría dar terapia como psicóloga algún día?</legend>
+        <div class="opts">
+          <label><input type="radio" name="q3" value="si"><span>Sí</span></label>
+          <label><input type="radio" name="q3" value="nose"><span>No sé</span></label>
+          <label><input type="radio" name="q3" value="no"><span>No, con la tanatología me basta</span></label>
+        </div>
+      </fieldset></div>
+    </form>
+    <p class="pending" id="pending">Te faltan 3 respuestas.</p>
+    <div class="result" id="result" aria-live="polite"></div>
   </div>
 </section>
 
-<!-- ============ PLAN 90 DÍAS ============ -->
-<section class="sec-a" id="plan">
+<!-- ============ RUTA ============ -->
+<section id="ruta" data-s="inicio">
   <div class="wrap">
-    <p class="eyebrow">Camino A</p>
-    <h2>Plan de 90 días</h2>
-    <p class="intro">La meta es sencilla: en tres meses tener tus primeros clientes que pagan y un grupo funcionando.</p>
-    <ol class="timeline">
-      <li><span class="when">Semana 1 y 2 · Preparar</span>
+    <h2>El camino completo, de un vistazo</h2>
+    <p class="lede">No tienes que hacerlo todo. Cada paso se sostiene solo, y el de la licenciatura es opcional.</p>
+    <div class="route">
+      <div class="stop now"><div class="when">Este<br>mes</div><div><h3>Acompañar en persona</h3><p>Sesiones de duelo, en consultorio, a domicilio o por videollamada. Con lo que ya sabes.</p><a href="#ganar">Cómo empezar</a></div></div>
+      <div class="stop"><div class="when">3<br>meses</div><div><h3>Grupos y pláticas</h3><p>Un grupo de duelo y pláticas en funerarias, asilos y parroquias. Te dan clientes y prestigio.</p><a href="#plan">Ver el plan</a></div></div>
+      <div class="stop"><div class="when">6 a 12<br>meses</div><div><h3>Internet</h3><p>Videos cortos para que te conozcan y, cuando tengas seguidores, un curso grabado.</p><a href="#enlinea">Analizar opciones</a></div></div>
+      <div class="stop"><div class="when">4<br>años</div><div><h3>Licenciatura (opcional)</h3><p>Solo si quieres dar terapia como psicóloga. Se puede estudiar mientras trabajas.</p><a href="#estudiar">Ver escuelas</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GANAR YA ============ -->
+<section id="ganar" data-s="ganar">
+  <div class="wrap">
+    <h2>Lo que puedes ofrecer desde este mes</h2>
+    <p class="lede">Con tus diplomados puedes dar <b>acompañamiento tanatológico</b> de forma legal, siempre que no te presentes como psicóloga. Esta es tu lista de servicios con precios para empezar.</p>
+    <ul class="menu">
+      <li><div class="top"><span class="name">Sesión de acompañamiento en duelo</span><span class="dots"></span><span class="price">$400 a $500</span></div>
+        <p>Una hora con una persona o una familia. En consultorio, a domicilio o por videollamada. En Puebla, los tanatólogos de Doctoralia cobran entre $450 y $800: empieza abajo y sube cuando lleguen las recomendaciones.</p><span class="tag">Tu servicio principal</span></li>
+      <li><div class="top"><span class="name">Grupo de duelo</span><span class="dots"></span><span class="price">$150 a $250 c/u</span></div>
+        <p>De 6 a 10 personas, de 6 a 8 sesiones. Con 8 personas a $200 ganas $1,600 por una reunión de dos horas. Puede ser en una parroquia, un salón o por Zoom.</p><span class="tag">El que más rinde tu tiempo</span></li>
+      <li><div class="top"><span class="name">Plática o taller</span><span class="dots"></span><span class="price">$1,500 a $3,000</span></div>
+        <p>"Cómo acompañar a alguien en duelo" para funerarias, asilos, escuelas, parroquias o empresas. La primera, regálala: es tu mejor publicidad.</p><span class="tag">Te trae clientes</span></li>
+    </ul>
+    <p class="small">Los precios de grupos y talleres son sugerencia nuestra; los de sesiones salen de perfiles de Doctoralia en Puebla.</p>
+
+    <div class="split">
+      <div class="panel yes"><h3><span class="icon" aria-hidden="true">✓</span>Sí puedes</h3>
+        <ul><li>Anunciarte como <b>tanatóloga</b> y ofrecer "acompañamiento en duelo".</li><li>Dar sesiones, grupos y talleres, en persona o en línea.</li><li>Cobrar y dar factura.</li><li>Recomendar a la persona con un psicólogo o médico cuando lo necesite.</li></ul></div>
+      <div class="panel no"><h3><span class="icon" aria-hidden="true">✗</span>No puedes</h3>
+        <ul><li>Decir que eres "psicóloga" o que das "terapia" o "psicoterapia".</li><li>Diagnosticar ni tratar depresión, ansiedad u otros trastornos.</li><li>Recomendar medicamentos.</li></ul></div>
+    </div>
+    <div class="alert">
+      <div><b>Si alguien habla de quitarse la vida</b> o lleva meses sin poder levantarse, canalízalo con un profesional de salud mental. La Línea de la Vida atiende gratis las 24 horas.</div>
+      <a class="call" href="tel:8009112000"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Llamar: 800 911 2000</a>
+    </div>
+
+    <div class="where">
+      <div><h3>Dónde están tus clientes</h3>
         <ul>
-          <li>Junta tus diplomas y constancias de tanatología en una carpeta, con copias.</li>
-          <li>Decide tus precios y qué días y horas vas a atender.</li>
-          <li>Abre <b>WhatsApp Business</b> (gratis) con tu foto, horario y un mensaje de bienvenida.</li>
-          <li>Haz una hoja sencilla de "Acuerdo de acompañamiento": qué haces, qué no, costo, cancelaciones y confidencialidad.</li>
-          <li>Ten un <b>aviso de privacidad</b> corto: vas a guardar datos personales y de salud de tus clientes.</li>
-        </ul>
-      </li>
-      <li><span class="when">Semana 3 y 4 · Darte a conocer</span>
+          <li><b>Funerarias</b>Atienden familias en el peor momento y muchas no tienen tanatólogo.</li>
+          <li><b>Asilos y casas de retiro</b>Residentes, familias y personal viven pérdidas seguido.</li>
+          <li><b>Parroquias</b>Grupos de duelo, sobre todo en noviembre y diciembre.</li>
+          <li><b>Hospitales y cuidados paliativos</b>Familias de pacientes terminales.</li>
+          <li><b>Tus propios clientes</b>Cada persona que acompañes bien te recomienda con otra.</li>
+        </ul></div>
+      <div><h3>Dónde atender</h3>
         <ul>
-          <li>Crea tu <b>Perfil de Empresa en Google</b> (gratis), para salir en Maps cuando busquen "tanatología Puebla".</li>
-          <li>Visita 3 funerarias, 2 asilos y la parroquia de tu colonia. Lleva tarjetas y ofrece una <b>plática gratis</b>.</li>
-          <li>Cuéntale a tu red: amigas, familia, grupos de la iglesia, compañeras del diplomado.</li>
-        </ul>
-      </li>
-      <li><span class="when">Mes 2 · Primeros clientes</span>
-        <ul>
-          <li>Da tu primera plática gratis y anuncia ahí tu grupo de duelo.</li>
-          <li>Atiende tus primeras sesiones. Al terminar el proceso, pide a quien quedó contenta una reseña en Google.</li>
-          <li>Date de alta en el SAT (RESICO) en cuanto tengas ingresos regulares.</li>
-          <li>Busca un centro evaluador para certificarte en el <b>EC1818</b> (pérdida y duelo).</li>
-        </ul>
-      </li>
-      <li><span class="when">Mes 3 · Que se sostenga</span>
-        <ul>
-          <li>Abre tu primer grupo de duelo (6 a 8 sesiones).</li>
-          <li>Ofrece a una funeraria un convenio: tú das acompañamiento a sus familias y ellos te recomiendan, o te pagan por plática.</li>
-          <li>Revisa números con la calculadora de abajo: ¿qué sí funcionó? Sube precios si ya tienes la agenda llena.</li>
-        </ul>
-      </li>
+          <li><b>Por videollamada</b>No cuesta nada y llegas a otras ciudades.</li>
+          <li><b>A domicilio</b>Muy valorado por personas mayores; cobra el traslado aparte.</li>
+          <li><b>Consultorio por horas</b>En Puebla se rentan por hora: sin renta fija mientras empiezas.</li>
+          <li><b>En la institución</b>La parroquia o el asilo prestan el espacio para grupos y pláticas.</li>
+        </ul></div>
+    </div>
+
+    <div class="split">
+      <div class="panel yes"><h3>Darte de alta en el SAT</h3>
+        <p>El <b>RESICO</b> (Régimen Simplificado de Confianza) es para quien presta servicios por su cuenta. Pagas entre <b>1% y 2.5%</b> de lo que cobras cada mes y puedes dar factura. Lo haces tú en el portal del SAT con tu e.firma, o con un contador (unos $500 a $800 al mes).</p></div>
+      <div class="panel yes"><h3>Certificarte: EC1818</h3>
+        <p>Es el estándar oficial de la SEP (CONOCER) "Intervención y acompañamiento en procesos de pérdida y duelo". Un evaluador revisa lo que ya sabes hacer y te da un certificado con validez nacional. Busca centros en el portal RENEC y pide el costo por escrito.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EN LÍNEA ============ -->
+<section id="enlinea" data-s="enlinea">
+  <div class="wrap">
+    <h2>¿Y por internet? Udemy, YouTube, cursos grabados</h2>
+    <p class="lede">Sí se puede, pero conviene entender bien para qué sirve cada cosa. Internet te sirve para dos fines distintos, y casi todo el mundo los confunde.</p>
+    <div class="two-uses">
+      <div class="use"><b>1. Ganar dinero directo</b><p>Alguien te paga: una sesión por videollamada, un grupo por Zoom, un curso grabado. Es lo que te da ingresos.</p></div>
+      <div class="use"><b>2. Que te conozcan</b><p>Videos gratis en YouTube, Facebook o Instagram. Casi no pagan, pero hacen que la gente confíe en ti y te busque para lo primero.</p></div>
+    </div>
+
+    <h3 style="margin-top:44px">Cada opción, con sus números</h3>
+    <div class="lights">
+      <div class="light"><span class="chip go">Empieza ya</span><h3>Sesiones por videollamada</h3><p>Lo mismo que en persona, por WhatsApp o Zoom. Sin traslados ni renta, y te pueden buscar desde cualquier ciudad.</p><div class="nums"><span>Te queda: <b>100%</b></span><span>Primer pago: <b>esta semana</b></span></div></div>
+      <div class="light"><span class="chip go">Empieza ya</span><h3>Grupo de duelo por Zoom</h3><p>6 a 10 personas, cobrando por persona o por el ciclo completo. Zoom gratis corta a los 40 minutos; la cuenta de paga cuesta unos $15 dólares al mes.</p><div class="nums"><span>Te queda: <b>casi todo</b></span><span>Primer pago: <b>1 a 2 meses</b></span></div></div>
+      <div class="light"><span class="chip show">Solo vitrina</span><h3>YouTube, Facebook, Instagram</h3><p>Videos cortos respondiendo dudas reales: "¿qué le digo a alguien que perdió a su mamá?". Sirven para que te encuentren. Para que YouTube te pague anuncios necesitas 1,000 suscriptores y 4,000 horas vistas en un año, y desde el 1 de febrero de 2027 serán 8,000 horas. Eso tarda años.</p><div class="nums"><span>Te queda: <b>casi nada directo</b></span><span>Beneficio: <b>clientes</b></span></div></div>
+      <div class="light"><span class="chip later">Después</span><h3>Curso grabado en Hotmart</h3><p>Tú pones el precio y recibes el pago. Es la plataforma de cursos más usada en Latinoamérica. Hotmart cobra 9.9% más una cuota fija por venta (entre 0.50 y 1 dólar), y desde 2026 añade IVA a compradores de México.</p><div class="nums"><span>Te queda: <b>≈ 88%</b></span><span>Primer pago: <b>6 a 12 meses</b></span></div></div>
+      <div class="light"><span class="chip later">Después</span><h3>Curso en Udemy</h3><p>Udemy pone el precio, casi siempre en oferta. Si la venta llega sola por Udemy te quedas con el 37%. Si llega con tu enlace o cupón, con el 97%. Por suscripciones, solo el 15%. Te da visibilidad, pero poco dinero por venta.</p><div class="nums"><span>Te queda: <b>37% o 97%</b></span><span>Pide: <b>30 min de video y 5 clases</b></span></div></div>
+    </div>
+
+    <div class="vs">
+      <div class="use"><h3>Hotmart</h3><p>Por un curso de <b>$590</b>, te quedan unos</p><p class="big">$515</p><p class="small" style="color:var(--jade-200)">Tú lo vendes a tu comunidad: WhatsApp, Facebook, quienes ya te conocen.</p></div>
+      <div class="use"><h3>Udemy (venta orgánica)</h3><p>Si Udemy lo vende en oferta a <b>$249</b>, te quedan unos</p><p class="big">$92</p><p class="small" style="color:var(--jade-200)">Udemy te trae alumnos de todo el mundo hispano, pero se queda con la mayor parte.</p></div>
+    </div>
+    <p class="small" style="color:var(--jade-200)">Cálculos aproximados, antes de impuestos. Los precios de ejemplo son nuestros; las comisiones son las que publican Hotmart y Udemy.</p>
+
+    <h3 style="margin-top:44px">Nuestra recomendación</h3>
+    <p>Empieza con videollamadas y un grupo por Zoom: dejan dinero pronto. Al mismo tiempo, sube un video corto a la semana a Facebook y YouTube, para que te conozcan. Graba un curso hasta que tengas unas 300 personas que te siguen o te escriben: sin público, un curso no se vende solo, ni en Udemy.</p>
+
+    <h3 style="margin-top:34px">Tres ideas de curso que sí encajan contigo</h3>
+    <ol class="ideas">
+      <li><b>Cómo acompañar a un ser querido en duelo</b>Para familias que no saben qué decir ni qué hacer. 2 horas en videos cortos, más un cuadernillo. Sugerencia: $490 a $690.</li>
+      <li><b>Cuidar sin quebrarse</b>Duelo anticipado para quienes cuidan a un enfermo o a un adulto mayor. Muy buscado y poco atendido.</li>
+      <li><b>Las fechas difíciles</b>Navidad, cumpleaños y aniversarios después de una pérdida. Mini curso o cuadernillo PDF de $99 a $149: ideal para empezar.</li>
     </ol>
+
+    <h3 style="margin-top:34px">Lo que necesitas para grabar</h3>
+    <ul class="kit">
+      <li><b>Celular</b> el que ya tienes</li>
+      <li><b>Tripié</b> ≈ $300 a $500</li>
+      <li><b>Micrófono de solapa</b> ≈ $300 a $600</li>
+      <li><b>Luz</b> de una ventana, de frente</li>
+      <li><b>Edición</b> CapCut, gratis</li>
+    </ul>
+    <p class="small" style="color:var(--jade-200)">Precios aproximados en tiendas en línea. Calcula de 20 a 40 horas de trabajo para preparar, grabar y editar un curso de 2 horas.</p>
+
+    <div class="note-dark"><b style="color:var(--apricot)">En internet aplican las mismas reglas.</b> No anuncies "terapia en línea" ni "sanar la depresión". En cada curso y video pon una nota: "Este contenido no sustituye la atención psicológica ni médica".</div>
   </div>
 </section>
 
-<!-- ============ DÓNDE CLIENTES + TRÁMITES ============ -->
-<section class="sec-a" id="clientes">
+<!-- ============ PLAN ============ -->
+<section id="plan" data-s="ganar">
   <div class="wrap">
-    <div class="grid g2">
-      <div class="card">
-        <h3>Dónde están tus clientes</h3>
-        <ul class="tight">
-          <li><b>Funerarias:</b> atienden a familias en el peor momento y muchas no tienen tanatólogo.</li>
-          <li><b>Asilos y casas de retiro:</b> residentes, familias y personal que viven pérdidas seguido.</li>
-          <li><b>Parroquias:</b> grupos de duelo, sobre todo cerca del Día de Muertos y en diciembre.</li>
-          <li><b>Hospitales y cuidados paliativos:</b> familias de pacientes terminales.</li>
-          <li><b>Recomendaciones:</b> cada persona que acompañes bien te trae a otra.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Dónde atender</h3>
-        <ul class="tight">
-          <li><b>Por videollamada:</b> no cuesta nada y llegas a gente de otras ciudades.</li>
-          <li><b>A domicilio:</b> muy valorado por adultos mayores; cobra el traslado aparte.</li>
-          <li><b>Consultorio por horas:</b> en Puebla hay consultorios que se rentan por hora. Así no pagas renta fija mientras empiezas.</li>
-          <li><b>En la institución:</b> la parroquia o el asilo prestan el espacio para grupos y pláticas.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="grid g2" style="margin-top:18px">
-      <div class="card">
-        <span class="pill p-mix">Trámite</span>
-        <h3>Darte de alta en el SAT: RESICO</h3>
-        <p>El <b>Régimen Simplificado de Confianza</b> es para personas que prestan servicios por su cuenta. Pagas entre <b>1% y 2.5%</b> de lo que cobras cada mes, según cuánto ganes, y puedes dar factura.</p>
-        <p class="small">Puedes hacerlo tú en el portal del SAT con tu e.firma, o con un contador (unos $500 a $800 al mes). Si facturas a una empresa, te retiene 1.25%.</p>
-      </div>
-      <div class="card">
-        <span class="pill p-ok">Te da confianza</span>
-        <h3>Certificación oficial EC1818</h3>
-        <p>Es el estándar de la SEP (CONOCER) "Intervención y acompañamiento en procesos de pérdida y duelo". No es una carrera: un evaluador revisa lo que ya sabes hacer y te da un certificado oficial con validez nacional.</p>
-        <p class="small">Busca los centros evaluadores en el portal RENEC del CONOCER y pide el costo por escrito antes de pagar. Tel. CONOCER: 55 2282 0200.</p>
-      </div>
-    </div>
+    <h2>Tu plan de 90 días</h2>
+    <p class="lede">Palomea lo que vayas haciendo. Se guarda en este celular, así que puedes volver cuando quieras.</p>
+    <div class="progress"><span id="pct">0%</span><div class="track"><div class="fill" id="fill"></div></div></div>
+    <div class="phase"><h3>Preparar <small>semanas 1 y 2</small></h3><ul class="checks">
+      <li><label><input type="checkbox" data-k="p1"><span>Juntar diplomas y constancias de tanatología en una carpeta, con copias.</span></label></li>
+      <li><label><input type="checkbox" data-k="p2"><span>Decidir precios y qué días y horas atiendo (usa la calculadora).</span></label></li>
+      <li><label><input type="checkbox" data-k="p3"><span>Abrir <b>WhatsApp Business</b> con foto, horario y mensaje de bienvenida.</span></label></li>
+      <li><label><input type="checkbox" data-k="p4"><span>Escribir una hoja de "Acuerdo de acompañamiento": qué hago, qué no, costo, cancelaciones y confidencialidad.</span></label></li>
+      <li><label><input type="checkbox" data-k="p5"><span>Tener un <b>aviso de privacidad</b> corto, porque guardaré datos personales y de salud.</span></label></li>
+    </ul></div>
+    <div class="phase"><h3>Darme a conocer <small>semanas 3 y 4</small></h3><ul class="checks">
+      <li><label><input type="checkbox" data-k="p6"><span>Crear mi <b>Perfil de Empresa en Google</b>, para salir en Maps al buscar "tanatología Puebla".</span></label></li>
+      <li><label><input type="checkbox" data-k="p7"><span>Visitar 3 funerarias, 2 asilos y mi parroquia con tarjetas, y ofrecer una plática gratis.</span></label></li>
+      <li><label><input type="checkbox" data-k="p8"><span>Contarle a mi red: amigas, familia, grupos de la iglesia, compañeras del diplomado.</span></label></li>
+      <li><label><input type="checkbox" data-k="p9"><span>Abrir página de Facebook y subir mi primer video corto.</span></label></li>
+    </ul></div>
+    <div class="phase"><h3>Primeros clientes <small>mes 2</small></h3><ul class="checks">
+      <li><label><input type="checkbox" data-k="p10"><span>Dar mi primera plática gratis y anunciar ahí mi grupo de duelo.</span></label></li>
+      <li><label><input type="checkbox" data-k="p11"><span>Atender mis primeras sesiones y pedir una reseña en Google a quien quedó contenta.</span></label></li>
+      <li><label><input type="checkbox" data-k="p12"><span>Darme de alta en el SAT (RESICO).</span></label></li>
+      <li><label><input type="checkbox" data-k="p13"><span>Buscar centro evaluador del <b>EC1818</b> y pedir el costo por escrito.</span></label></li>
+    </ul></div>
+    <div class="phase"><h3>Que se sostenga <small>mes 3</small></h3><ul class="checks">
+      <li><label><input type="checkbox" data-k="p14"><span>Abrir mi primer grupo de duelo (6 a 8 sesiones), en persona o por Zoom.</span></label></li>
+      <li><label><input type="checkbox" data-k="p15"><span>Proponer a una funeraria un convenio: acompaño a sus familias y me recomiendan o me pagan por plática.</span></label></li>
+      <li><label><input type="checkbox" data-k="p16"><span>Revisar números con la calculadora y subir precios si ya tengo la agenda llena.</span></label></li>
+    </ul></div>
   </div>
 </section>
 
 <!-- ============ CALCULADORA ============ -->
-<section class="sec-a" id="calculadora">
+<section id="calculadora" data-s="ganar">
   <div class="wrap">
-    <p class="eyebrow">Camino A</p>
-    <h2>¿Cuánto podrías ganar al mes?</h2>
-    <p class="intro">Cambia los números para ver distintos escenarios. Ya vienen unos números de ejemplo para un inicio tranquilo.</p>
-    <div class="card calc">
-      <div>
-        <label>Sesiones individuales por semana <input type="number" min="0" id="c_ses" value="4"></label>
-        <label>Precio por sesión ($) <input type="number" min="0" step="50" id="c_pre" value="450"></label>
-        <label>Sesiones de grupo al mes <input type="number" min="0" id="c_gru" value="2"></label>
-        <label>Personas por grupo <input type="number" min="0" id="c_per" value="7"></label>
-        <label>Cuota por persona ($) <input type="number" min="0" step="10" id="c_cuo" value="200"></label>
-        <label>Talleres al mes <input type="number" min="0" id="c_tal" value="1"></label>
-        <label>Precio por taller ($) <input type="number" min="0" step="100" id="c_ptal" value="1500"></label>
-        <label>Gastos al mes: consultorio, transporte, contador ($) <input type="number" min="0" step="100" id="c_gas" value="1500"></label>
-      </div>
+    <h2>¿Cuánto te quedaría al mes?</h2>
+    <p class="lede">Usa los botones <b>+</b> y <b>−</b>. Empieza con números chicos y realistas.</p>
+    <div class="calc">
+      <div class="inputs" id="inputs"></div>
       <div class="out" aria-live="polite">
-        <div class="small">Te quedaría al mes, aproximadamente</div>
-        <div class="big" id="c_net">$0</div>
-        <div style="margin-top:12px">
-          <div class="row"><span>Sesiones individuales</span><b id="c_r1"></b></div>
-          <div class="row"><span>Grupos</span><b id="c_r2"></b></div>
-          <div class="row"><span>Talleres</span><b id="c_r3"></b></div>
-          <div class="row"><span>Ingreso total</span><b id="c_tot"></b></div>
-          <div class="row"><span>Impuesto RESICO (aprox.)</span><b id="c_isr"></b></div>
-          <div class="row"><span>Gastos</span><b id="c_g"></b></div>
-          <div class="row"><span>Horas de trabajo al mes</span><b id="c_h"></b></div>
-        </div>
-        <p class="small" style="margin-top:12px">Cálculo con 4.3 semanas por mes, 2 horas por grupo y 3 horas por taller (con traslado). Es una estimación: no incluye IVA ni seguro.</p>
+        <div class="k">Te quedaría al mes, aproximadamente</div>
+        <div class="v" id="o_net">$0</div>
+        <div class="bars" id="o_bars"></div>
+        <div class="legend" id="o_leg"></div>
+        <div style="margin-top:14px" id="o_rows"></div>
+        <p class="small" style="margin-top:12px">Con 4.3 semanas por mes, 2 horas por grupo y 3 por taller (con traslado). Impuesto RESICO aproximado; no incluye IVA. El curso cuenta comisiones de la plataforma.</p>
       </div>
     </div>
   </div>
 </section>
 
-<div class="band" id="estudiar"><div class="wrap">
-  <p class="eyebrow">Camino B · si quieres llegar a ser psicóloga</p>
-  <h2 style="margin:0">Estudiar una licenciatura</h2>
-</div></div>
-
-<!-- ============ RECOMENDACIÓN ============ -->
-<section id="recomendacion" style="border:0;padding-top:24px">
+<!-- ============ ESTUDIAR ============ -->
+<section id="estudiar" data-s="estudiar">
   <div class="wrap">
-    <h2>Lo que más te conviene</h2>
+    <h2>Si quieres estudiar</h2>
+    <p class="lede">La licenciatura solo hace falta si quieres dar <b>terapia como psicóloga</b>. Para el acompañamiento en duelo no la necesitas.</p>
+    <div class="answer"><b>En pocas palabras:</b> estudia <b>Psicología</b>, de preferencia con enfoque clínico, y titúlate con cédula. Es la única opción que te deja abrir un consultorio de psicología. Si te atrae más trabajar con familias e instituciones que dar terapia, entonces Trabajo Social.</div>
 
-    <div class="key">
-      <b>En pocas palabras:</b> estudia la <b>Licenciatura en Psicología</b>, de preferencia con enfoque clínico, y titúlate con <b>cédula profesional</b>. Es la única de las tres opciones que te permite poner un consultorio y dar atención psicológica por tu cuenta, y es donde tus diplomados de tanatología rinden más. Si te interesa más trabajar con familias, comunidades e instituciones que dar terapia, entonces Trabajo Social.
-    </div>
-
-    <div class="grid g3">
-      <div class="card pick">
-        <span class="rank">1</span>
-        <span class="pill p-pres">Presencial · vie y sáb</span>
-        <h3>CESTEM: Psicología Clínica</h3>
-        <p>Centro de Estudios Superiores Tercer Milenio. <b>Está en tu misma colonia</b> (a menos de 1 km), tiene horario <b>mixto de viernes y sábado</b> y la carrera es directamente de Psicología Clínica, en unos 4 años (12 cuatrimestres) con más de 240 horas de prácticas.</p>
-        <p class="small"><b>Condición:</b> antes de inscribirte pide por escrito el <b>número de RVOE</b> y verifícalo en la SEP. Es una escuela pequeña (unos 51 alumnos en 2022) y no publica costos ni su RVOE en la web.</p>
-      </div>
-      <div class="card">
-        <span class="rank">2</span>
-        <span class="pill p-line">En línea</span><span class="pill p-mix">Ejecutiva</span>
-        <h3>UNITEC: Psicología</h3>
-        <p>Si CESTEM no te convence o no tiene RVOE en regla. <b>En línea</b> estudias a tu ritmo, sin horario fijo, y empiezas cada dos meses. UNITEC abrió en 2026 un campus en <b>Blvd. 5 de Mayo</b>, muy cerca de tu casa, para trámites y apoyo. Son 3 a 4 años.</p>
-        <p class="small">Costo aproximado: unos $1,560 al mes en línea (cifra de terceros, sin confirmar), con becas de promoción de hasta 50%.</p>
-      </div>
-      <div class="card">
-        <span class="rank">3</span>
-        <span class="pill p-line">En línea</span><span class="pill p-ok">Casi gratis</span>
-        <h3>UNAM SUAyED: Psicología o Trabajo Social</h3>
-        <p>Es la opción <b>más barata y de más prestigio</b>: título UNAM con cédula, a distancia. Tiene sus requisitos: hay que aprobar un examen, que se presenta en CDMX, y tener <b>promedio de prepa de 7.0 o más</b>. La convocatoria para 2027 ya cerró, así que hay que esperar la siguiente.</p>
-        <p class="small">Examen: $490. Para alguien disciplinada, que no le molesta estudiar sola y no tiene prisa.</p>
-      </div>
-    </div>
-
-    <div class="grid g2" style="margin-top:18px">
-      <div class="card">
-        <span class="pill p-line">En línea</span>
-        <h3>Si eliges Trabajo Social: UPAEP Online</h3>
-        <p>Licenciatura 100% en línea con RVOE verificado, de una universidad poblana con buen nombre. Su plan incluye la materia <b>"Logoterapia y Tanatología"</b>, además de Orientación Familiar y Desarrollo Humano, que encajan con lo que ya sabes. Es cara: unos <b>$5,020 por materia</b> (precio de 2025), cerca de $220,000 la carrera completa según nuestra estimación.</p>
-      </div>
-      <div class="card">
-        <span class="pill p-ok">Ya mismo</span>
-        <h3>Mientras estudias: certifica tu tanatología</h3>
-        <p>La SEP, a través del CONOCER, tiene el estándar <b>EC1818 "Intervención y acompañamiento en procesos de pérdida y duelo"</b>. Es un certificado oficial que respalda lo que ya sabes, y con él puedes empezar a trabajar por tu cuenta en acompañamiento de duelo desde ahora, sin esperar 4 años.</p>
-      </div>
-    </div>
-
-    <div class="note">
-      <b>¿Por qué no recomendamos las grandes privadas (IBERO, UDLAP, Anáhuac)?</b> Son excelentes, pero sus licenciaturas son de tiempo completo, entre semana y en Cholula, y cuestan entre <b>$900,000 y $1,200,000</b> la carrera completa. Para la meta de autoemplearse no dan una ventaja que justifique ese gasto.
-    </div>
-  </div>
-</section>
-
-<!-- ============ LAS 3 CARRERAS ============ -->
-<section id="carreras">
-  <div class="wrap">
-    <p class="eyebrow">Camino B</p>
-    <h2>Las 3 carreras, explicadas</h2>
-    <div class="grid g3">
-      <div class="card">
-        <h3>🧠 Psicología</h3>
-        <p>Estudia la mente y la conducta: evaluación, diagnóstico, orientación y psicoterapia, entre otras cosas. Dura de 4 a 4.5 años. Casi todos los planes tienen un área clínica.</p>
-        <p><b>Para trabajar por tu cuenta:</b> con título y <b>cédula</b> puedes dar consulta psicológica, acompañamiento de duelo con respaldo profesional, talleres, grupos y atención a adultos mayores y familias.</p>
-        <p class="small">La que más se complementa con la tanatología.</p>
-      </div>
-      <div class="card">
-        <h3>🩺 Psicología Clínica</h3>
-        <p>Es Psicología con enfoque en salud mental: diagnóstico y tratamiento. En México <b>existe de dos formas</b>: como <b>licenciatura</b> con ese nombre (CESTEM, UDLAP) o como <b>maestría o especialidad</b> después de estudiar Psicología general.</p>
-        <p><b>Para trabajar por tu cuenta:</b> es la base más directa para ser terapeuta. Una licenciatura "Clínica" y una de Psicología general dan la <b>misma cédula de psicóloga</b>.</p>
-      </div>
-      <div class="card">
-        <h3>🤝 Trabajo Social</h3>
-        <p>Estudia cómo intervenir con personas, familias y comunidades: gestión de apoyos, orientación familiar, estudios socioeconómicos y trabajo en hospitales, asilos y asociaciones. Dura alrededor de 4 años.</p>
-        <p><b>Para trabajar por tu cuenta:</b> peritajes y estudios socioeconómicos, orientación familiar y proyectos con asociaciones. <b>No habilita para dar psicoterapia.</b></p>
-      </div>
-    </div>
-
-    <h3 style="margin-top:28px">El camino hacia "psicóloga clínica"</h3>
-    <div class="route">
-      <span>Prepa (✓ ya la tienes)</span><b class="arrow">→</b>
-      <span>Licenciatura en Psicología o Psicología Clínica (≈4 años)</span><b class="arrow">→</b>
-      <span>Título y <b>cédula profesional</b></span><b class="arrow">→</b>
-      <span>Consultorio propio</span><b class="arrow">→</b>
-      <span class="small">(opcional) Maestría en Psicoterapia o Psicología Clínica</span>
-    </div>
-
-    <div class="key">
-      <b>Lo legal, en claro:</b> la Ley General de Salud (art. 79) pide título y cédula para ejercer como psicóloga. Con tus <b>diplomados de tanatología</b> puedes hacer <b>acompañamiento tanatológico</b>: grupos de duelo, talleres y orientación a familias. Lo que no puedes es anunciarte como "psicóloga" o "psicoterapeuta", ni diagnosticar o tratar trastornos. Por eso la licenciatura te abre puertas que hoy tienes cerradas.
-    </div>
-    <div class="note">
-      <b>¿Puedo titularme por experiencia (Acuerdo 286 / CENEVAL)?</b> No. La SEP no incluye Psicología ni Trabajo Social, y excluye expresamente las carreras del área de la salud. Hay que estudiar la licenciatura completa.
-    </div>
-    <div class="ok">
-      <b>¿Y la edad?</b> Ninguna de las convocatorias que revisamos tiene límite de edad. Lo que piden es el <b>certificado de bachillerato con validez oficial</b>: revisa que el tuyo de Tecmilenio esté en regla y cuál fue tu promedio. Terminarías alrededor de los 64 o 65 años, con muchos años por delante para ejercer.
-    </div>
-  </div>
-</section>
-
-<!-- ============ MAPA ============ -->
-<section id="mapa">
-  <div class="wrap">
-    <p class="eyebrow">Camino B</p>
-    <h2>Mapa: qué escuelas te quedan cerca</h2>
-    <p>La casa está en Bella Vista. Toca cada marcador para ver la escuela, la carrera y la distancia aproximada en línea recta. Por calle siempre es un poco más.</p>
-    <div id="map" role="region" aria-label="Mapa de escuelas en Puebla"></div>
-    <div class="legend">
-      <span><i class="dot" style="background:#8a4b6b"></i>Casa</span>
-      <span><i class="dot" style="background:#3f7a5a"></i>Recomendada</span>
-      <span><i class="dot" style="background:#33658a"></i>Otra opción presencial</span>
-      <span><i class="dot" style="background:#a8661b"></i>Sede de un programa en línea o mixto</span>
-      <span><i class="dot" style="background:#9a9a9a"></i>Sin verificar</span>
-    </div>
-    <p class="small">Las ubicaciones salen de OpenStreetMap. La casa, UNITEC Puebla, BUAP San Jerónimo e In-Vía son aproximadas (±200–500 m).</p>
-  </div>
-</section>
-
-<!-- ============ TABLA ============ -->
-<section id="tabla">
-  <div class="wrap">
-    <p class="eyebrow">Camino B</p>
-    <h2>Comparativo de todas las escuelas</h2>
-    <div class="filters" role="group" aria-label="Filtrar">
-      <button data-f="todas" aria-pressed="true">Todas</button>
-      <button data-f="Psicología" aria-pressed="false">Psicología</button>
-      <button data-f="Psicología Clínica" aria-pressed="false">Psicología Clínica</button>
-      <button data-f="Trabajo Social" aria-pressed="false">Trabajo Social</button>
-      <button data-f="presencial" aria-pressed="false">Presencial</button>
-      <button data-f="en línea" aria-pressed="false">En línea</button>
-    </div>
-    <div class="tbl">
-      <table id="t">
-        <thead><tr>
-          <th data-k="escuela">Escuela</th><th data-k="carrera">Carrera</th><th data-k="modalidad">Modalidad</th>
-          <th data-k="duracion">Duración</th><th data-k="costo">Costo aprox.</th><th data-k="dist">Distancia</th><th data-k="validez">Validez oficial</th>
-        </tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-    <p class="small">Toca un encabezado para ordenar. Los costos son orientativos (2025–2026) y cambian cada periodo: confírmalos siempre con la escuela.</p>
-  </div>
-</section>
-
-<!-- ============ ESCUELAS ============ -->
-<section id="escuelas">
-  <div class="wrap">
-    <p class="eyebrow">Camino B</p>
-    <h2>Más detalle de cada escuela</h2>
-    <p class="intro">Toca para abrir cada grupo.</p>
-    <details class="more"><summary>Escuelas presenciales en Puebla (12)</summary><div class="inner"><div class="grid g2" id="fichas"></div></div></details>
-  <details class="more" id="linea"><summary>Licenciaturas 100% en línea (4)</summary><div class="inner"><p>Las ventajas son que no hay traslados, no hay horario fijo y casi todas cuestan menos. La desventaja es que exigen disciplina y manejar la computadora con soltura. Además, las prácticas de Psicología y Trabajo Social casi siempre son presenciales en algún momento.</p><div class="grid g2" id="fichasLinea"></div></div></details>
-  </div>
-</section>
-
-<!-- ============ AFINES ============ -->
-<section id="afines">
-  <div class="wrap">
-    <p class="eyebrow">Camino B</p>
-    <h2>Otras opciones afines a la tanatología</h2>
-    <p>No son las tres que buscabas, pero encajan con tu experiencia y también sirven para trabajar por tu cuenta.</p>
-    <div class="grid g2">
-      <div class="card">
-        <span class="pill p-ok">Oficial · rápido</span>
-        <h3>Certificación CONOCER EC1818: pérdida y duelo</h3>
-        <p>Es un estándar de competencia de la SEP, publicado en 2026. Cubre la valoración inicial, la voluntad anticipada, la <b>canalización</b> a otros profesionales y la confidencialidad. No es una carrera: certifica lo que ya sabes hacer. Es lo más rápido para respaldar tu trabajo actual.</p>
-        <p class="small">Pendiente de confirmar: si pide escolaridad mínima (normalmente no). Busca un centro evaluador en el portal RENEC del CONOCER.</p>
-      </div>
-      <div class="card">
-        <span class="pill p-pres">Presencial</span>
-        <h3>Licenciatura en Gerontología</h3>
-        <p>Trata sobre el cuidado y el acompañamiento de adultos mayores, con mucha demanda y buena salida para trabajar por tu cuenta (asesoría a familias, cuidados, residencias). La da la <b>BUAP</b> en su Facultad de Enfermería (plan 2024) y la <b>Universidad Autónoma de Tlaxcala</b>. La UNAM tiene "Desarrollo Comunitario para el Envejecimiento" en Tlaxcala.</p>
-      </div>
-      <div class="card">
-        <span class="pill p-line">En línea</span><span class="pill p-warn">Verificar RVOE</span>
-        <h3>Licenciatura en Tanatología (UNEM)</h3>
-        <p>La Universidad Empresarial de México anuncia una licenciatura en Tanatología 100% en línea, en 6 cuatrimestres. <b>No pudimos verificar su RVOE.</b> Si te interesa, pide el número y búscalo en la lista oficial de la SEP antes de pagar nada. Ojo: aunque tenga RVOE, no da cédula de psicóloga.</p>
-      </div>
-      <div class="card">
-        <span class="pill p-line">En línea</span><span class="pill p-ok">Muy económica</span>
-        <h3>UVEG: Ciencias del Comportamiento Humano</h3>
-        <p>De la Universidad Virtual de Guanajuato, pública. Puedes inscribirte cualquier día del año y llevas una materia por mes, a unos <b>$335 al mes</b>. Tiene un área de "Florecimiento Humano". <b>No es Psicología</b>: no te habilita para dar terapia, pero sí para talleres y desarrollo humano.</p>
-      </div>
-      <div class="card">
-        <span class="pill p-line">En línea</span><span class="pill p-ok">Gratis</span>
-        <h3>UnADM: Desarrollo Comunitario / Promoción de la Salud</h3>
-        <p>Es la universidad pública a distancia de la SEP, gratuita y con cédula. No tiene Psicología ni Trabajo Social, pero Desarrollo Comunitario se le parece mucho a Trabajo Social. La convocatoria suele abrir a mediados de año.</p>
-      </div>
-      <div class="card">
-        <span class="pill p-mix">Mixta</span>
-        <h3>UANL: Trabajo Social y Desarrollo Humano</h3>
-        <p>La Universidad Autónoma de Nuevo León tiene esta licenciatura en modalidad mixta en línea. Combina Trabajo Social con Desarrollo Humano, muy afín a la tanatología. Habría que confirmar si acepta alumnos de otros estados y cuántas sesiones presenciales pide.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PASOS ============ -->
-<section id="pasos">
-  <div class="wrap">
-    <h2>Qué hacer ahora</h2>
-    <div class="grid g2">
-    <div>
-    <h3 style="color:var(--green)">Camino A · esta semana</h3>
-    <ol class="steps a">
-      <li><b>Decidir precios y horario</b> con la calculadora de arriba.</li>
-      <li><b>Abrir WhatsApp Business</b> y crear tu Perfil de Empresa en Google.</li>
-      <li><b>Imprimir tarjetas</b> y una hoja que diga qué es el acompañamiento en duelo y cuánto cuesta.</li>
-      <li><b>Visitar la parroquia</b> de tu colonia y una funeraria cercana para ofrecer una plática gratis.</li>
-      <li><b>Buscar centro evaluador del EC1818</b> en el portal RENEC.</li>
+    <ol class="picks">
+      <li><span class="n">1</span><div><span class="pill p-pres">Presencial · viernes y sábado</span><h3>CESTEM: Psicología Clínica</h3><p><b>En tu misma colonia</b>, a menos de 1 km. Horario de viernes y sábado, unos 4 años (12 cuatrimestres) y más de 240 horas de prácticas.</p><p class="small"><b>Antes de inscribirte:</b> pide por escrito el número de RVOE y verifícalo en la SEP. Es una escuela pequeña que no publica costos ni RVOE.</p></div></li>
+      <li><span class="n">2</span><div><span class="pill p-line">En línea</span><span class="pill p-mix">Ejecutiva</span><h3>UNITEC: Psicología</h3><p>Si CESTEM no te convence. En línea estudias a tu ritmo y empiezas cada dos meses. Tiene campus nuevo en Blvd. 5 de Mayo, cerca de casa, para trámites. De 3 a 4 años.</p><p class="small">Unos $1,560 al mes en línea (cifra de terceros), con becas de hasta 50%.</p></div></li>
+      <li><span class="n">3</span><div><span class="pill p-line">En línea</span><span class="pill p-ok">Casi gratis</span><h3>UNAM SUAyED: Psicología o Trabajo Social</h3><p>La más barata y de más prestigio: título UNAM con cédula, a distancia. Pide examen (en CDMX) y promedio de prepa de 7.0. La convocatoria 2027 ya cerró; hay que esperar la siguiente.</p></div></li>
+      <li><span class="n">·</span><div><span class="pill p-line">En línea</span><h3>Si eliges Trabajo Social: UPAEP Online</h3><p>RVOE verificado e incluye la materia "Logoterapia y Tanatología". Es cara: unos $5,020 por materia, cerca de $220,000 la carrera.</p></div></li>
     </ol>
-    </div>
-    <div>
-    <h3>Camino B · para inscribirte</h3>
-    <ol class="steps">
-      <li><b>Reunir documentos:</b> certificado de prepa de Tecmilenio (el original, con validez oficial), acta de nacimiento, CURP, INE y comprobante de domicilio. Anota tu <b>promedio</b>, porque para la UNAM necesitas 7.0 o más.</li>
-      <li><b>Visitar CESTEM</b> (está a pasos de casa: Primera Calle del Cadete Vicente Suárez 2103, Bella Vista; tel. 222 723 5680) y preguntar lo que viene en la lista de abajo.</li>
-      <li><b>Pedir informes a UNITEC Puebla</b> (Blvd. 5 de Mayo 2510; 800 786 4832) sobre Psicología en línea y ejecutiva, con el costo total por escrito.</li>
-      <li><b>Si te inclinas por Trabajo Social:</b> escribir a online@upaep.mx (tel. 222 967 0371, ext. 7542) y preguntar por becas o descuentos por convenio.</li>
-      <li><b>Vigilar la convocatoria UNAM SUAyED 2027</b> en la página de la DGAE-UNAM (la de este ciclo fue en octubre).</li>
-      <li><b>Sacar tu credencial INAPAM</b> (gratis desde los 60) y preguntar en cada escuela si dan descuento. No es obligatorio para ellas, pero algunas lo hacen.</li>
-    </ol>
-    </div>
+
+    <div class="careers">
+      <div class="career"><h3>Psicología</h3><p>Mente y conducta: evaluación, orientación y psicoterapia. De 4 a 4.5 años.</p><p class="t"><b>Por tu cuenta:</b> consulta psicológica, duelo con respaldo profesional, talleres. La que más se complementa con la tanatología.</p></div>
+      <div class="career"><h3>Psicología Clínica</h3><p>Psicología enfocada en salud mental. Existe como licenciatura (CESTEM, UDLAP) o como maestría después de Psicología.</p><p class="t"><b>Por tu cuenta:</b> la base más directa para ser terapeuta. Da la misma cédula de psicóloga.</p></div>
+      <div class="career"><h3>Trabajo Social</h3><p>Intervención con personas, familias y comunidades. Alrededor de 4 años.</p><p class="t"><b>Por tu cuenta:</b> estudios socioeconómicos, orientación familiar, proyectos con asociaciones. No habilita para dar terapia.</p></div>
     </div>
 
-    <div class="card" style="margin-top:10px">
-      <h3>Preguntas para hacer en cada escuela</h3>
-      <ul class="tight">
-        <li>¿Cuál es el <b>número de RVOE</b> de esta carrera y quién lo otorgó (SEP federal o SEP Puebla)? <a href="https://www.sirvoes.sep.gob.mx/" target="_blank" rel="noopener">Verifícalo aquí (SIRVOES)</a>.</li>
-        <li>¿Al terminar me dan <b>título y cédula profesional</b>? ¿Cuánto cuesta titularse?</li>
-        <li>¿Cuánto cuesta <b>la carrera completa</b>: inscripción, colegiaturas, reinscripciones, seguros y titulación?</li>
-        <li>¿Qué becas hay para adultos que trabajan o para adultos mayores? ¿Aceptan la credencial INAPAM?</li>
-        <li>¿Dónde y cuándo se hacen las <b>prácticas</b> y el <b>servicio social</b>? ¿Se pueden hacer en Puebla?</li>
-        <li>¿Me pueden <b>revalidar o tomar en cuenta mis diplomados</b> de tanatología?</li>
-        <li>¿Cuántos alumnos egresan y se titulan cada año?</li>
-      </ul>
+    <div class="facts">
+      <div class="fact"><b>Lo legal:</b> la Ley General de Salud (art. 79) pide título y cédula para ejercer como psicóloga. Por eso la licenciatura te abre puertas que hoy tienes cerradas, aunque para acompañar en duelo no la necesitas.</div>
+      <div class="fact warn"><b>¿Puedo titularme por experiencia (Acuerdo 286 / CENEVAL)?</b> No. La SEP no incluye Psicología ni Trabajo Social. Hay que estudiar la licenciatura completa.</div>
+      <div class="fact"><b>¿Y la edad?</b> Ninguna convocatoria que revisamos tiene límite. Piden el certificado de bachillerato con validez oficial: revisa el tuyo de Tecmilenio y tu promedio.</div>
+      <div class="fact warn"><b>¿Y las grandes privadas (IBERO, UDLAP, Anáhuac)?</b> Son de tiempo completo, entre semana, en Cholula, y cuestan entre $900,000 y $1,200,000. Para trabajar por tu cuenta no justifican ese gasto.</div>
     </div>
+
+    <details class="more" id="mapa"><summary>Mapa: qué escuelas te quedan cerca</summary><div class="inner">
+      <p class="small">Toca cada punto para ver la escuela y la distancia aproximada en línea recta desde casa.</p>
+      <div id="map" role="region" aria-label="Mapa de escuelas en Puebla"></div>
+      <div class="mlegend">
+        <span><i class="dot" style="background:#8a4b6b"></i>Casa</span>
+        <span><i class="dot" style="background:#3f7a5a"></i>Recomendada</span>
+        <span><i class="dot" style="background:#33658a"></i>Otra presencial</span>
+        <span><i class="dot" style="background:#a8661b"></i>Sede de programa en línea o mixto</span>
+        <span><i class="dot" style="background:#9a9a9a"></i>Sin verificar</span>
+      </div>
+    </div></details>
+
+    <details class="more"><summary>Tabla para comparar todas las escuelas</summary><div class="inner">
+      <div class="filters" role="group" aria-label="Filtrar">
+        <button data-f="todas" aria-pressed="true">Todas</button>
+        <button data-f="Psicología" aria-pressed="false">Psicología</button>
+        <button data-f="Psicología Clínica" aria-pressed="false">Clínica</button>
+        <button data-f="Trabajo Social" aria-pressed="false">Trabajo Social</button>
+        <button data-f="presencial" aria-pressed="false">Presencial</button>
+        <button data-f="en línea" aria-pressed="false">En línea</button>
+      </div>
+      <div class="tbl"><table id="t"><thead><tr>
+        <th data-k="escuela">Escuela</th><th data-k="carrera">Carrera</th><th data-k="modalidad">Modalidad</th>
+        <th data-k="duracion">Duración</th><th data-k="costo">Costo aprox.</th><th data-k="dist">Distancia</th><th data-k="validez">Validez oficial</th>
+      </tr></thead><tbody></tbody></table></div>
+      <p class="small">Toca un encabezado para ordenar. Costos orientativos de 2025 y 2026: confírmalos con cada escuela.</p>
+    </div></details>
+
+    <details class="more"><summary>Ficha de cada escuela presencial (12)</summary><div class="inner"><div class="grid g2" id="fichas"></div></div></details>
+    <details class="more"><summary>Licenciaturas 100% en línea (5)</summary><div class="inner"><p class="small">No hay traslados ni horario fijo, pero piden disciplina, y las prácticas casi siempre son presenciales en algún momento.</p><div class="grid g2" id="fichasLinea"></div></div></details>
+    <details class="more"><summary>Otras opciones afines a la tanatología</summary><div class="inner"><div class="grid g2">
+      <div class="card"><span class="pill p-pres">Presencial</span><h3>Licenciatura en Gerontología</h3><p>Cuidado y acompañamiento de adultos mayores, con mucha demanda. La dan la BUAP (Facultad de Enfermería) y la Universidad Autónoma de Tlaxcala.</p></div>
+      <div class="card"><span class="pill p-line">En línea</span><span class="pill p-warn">Verificar RVOE</span><h3>Licenciatura en Tanatología (UNEM)</h3><p>Anunciada 100% en línea en 6 cuatrimestres. No pudimos verificar su RVOE. Aunque lo tenga, no da cédula de psicóloga.</p></div>
+      <div class="card"><span class="pill p-line">En línea</span><span class="pill p-ok">≈ $335 al mes</span><h3>UVEG: Ciencias del Comportamiento Humano</h3><p>Pública, de Guanajuato. Te inscribes cualquier día. No es Psicología: sirve para talleres y desarrollo humano, no para terapia.</p></div>
+      <div class="card"><span class="pill p-line">En línea</span><span class="pill p-ok">Gratis</span><h3>UnADM: Desarrollo Comunitario</h3><p>Universidad pública a distancia de la SEP, con cédula. Se parece a Trabajo Social. La convocatoria suele abrir a mitad de año.</p></div>
+      <div class="card"><span class="pill p-mix">Mixta</span><h3>UANL: Trabajo Social y Desarrollo Humano</h3><p>Mixta en línea. Habría que confirmar si acepta alumnos de otros estados.</p></div>
+    </div></div></details>
   </div>
 </section>
 
-<!-- ============ FUENTES ============ -->
-<section id="fuentes">
+<!-- ============ MI LISTA ============ -->
+<section id="lista" data-s="lista">
   <div class="wrap">
-    <details class="more"><summary>Fuentes consultadas (diciembre 2026)</summary><div class="inner">
-    <ul class="sources small">
-      <li>Precios de tanatología en Puebla: <a href="https://www.doctoralia.com.mx/tratamientos-servicios/tanatologia/puebla">Doctoralia, tanatología</a> · <a href="https://www.doctoralia.com.mx/tratamientos-servicios/acompanamiento-tanatologico/puebla">Doctoralia, acompañamiento tanatológico</a></li>
+    <h2>Mi lista</h2>
+    <p class="lede">Lo que toca esta semana y los teléfonos a la mano. También se guarda lo que palomees.</p>
+    <div class="cols">
+      <div>
+        <h3>Esta semana</h3>
+        <ul class="checks">
+          <li><label><input type="checkbox" data-k="w1"><span>Decidir mis precios con la calculadora.</span></label></li>
+          <li><label><input type="checkbox" data-k="w2"><span>Abrir WhatsApp Business.</span></label></li>
+          <li><label><input type="checkbox" data-k="w3"><span>Mandar a imprimir tarjetas.</span></label></li>
+          <li><label><input type="checkbox" data-k="w4"><span>Hablar con la parroquia de mi colonia para una plática gratis.</span></label></li>
+        </ul>
+        <h3 style="margin-top:30px">Si decido estudiar</h3>
+        <ul class="checks">
+          <li><label><input type="checkbox" data-k="e1"><span>Juntar certificado de prepa de Tecmilenio, acta, CURP, INE y comprobante de domicilio. Anotar mi promedio.</span></label></li>
+          <li><label><input type="checkbox" data-k="e2"><span>Visitar CESTEM y hacer las preguntas de abajo.</span></label></li>
+          <li><label><input type="checkbox" data-k="e3"><span>Pedir informes a UNITEC con el costo total por escrito.</span></label></li>
+          <li><label><input type="checkbox" data-k="e4"><span>Sacar mi credencial INAPAM y preguntar por descuentos.</span></label></li>
+          <li><label><input type="checkbox" data-k="e5"><span>Estar pendiente de la próxima convocatoria UNAM SUAyED.</span></label></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Teléfonos</h3>
+        <ul class="contacts">
+          <li><a class="urgent" href="tel:8009112000"><span><b>Línea de la Vida</b><small>Crisis y riesgo suicida · 24 h, gratis</small></span><span class="ph" aria-hidden="true">☎</span></a></li>
+          <li><a href="tel:2227235680"><span><b>CESTEM</b><small>Psicología Clínica · Bella Vista</small></span><span class="ph" aria-hidden="true">☎</span></a></li>
+          <li><a href="tel:8007864832"><span><b>UNITEC Puebla</b><small>Psicología en línea y ejecutiva</small></span><span class="ph" aria-hidden="true">☎</span></a></li>
+          <li><a href="tel:2229670371"><span><b>UPAEP Online</b><small>Trabajo Social · ext. 7542</small></span><span class="ph" aria-hidden="true">☎</span></a></li>
+          <li><a href="tel:5522820200"><span><b>CONOCER</b><small>Certificación EC1818</small></span><span class="ph" aria-hidden="true">☎</span></a></li>
+        </ul>
+        <h3 style="margin-top:30px">Preguntas para cada escuela</h3>
+        <ol class="qs">
+          <li>¿Cuál es el <b>número de RVOE</b>? (<a href="https://www.sirvoes.sep.gob.mx/" target="_blank" rel="noopener">verifícalo aquí</a>)</li>
+          <li>¿Me dan título y <b>cédula profesional</b>? ¿Cuánto cuesta titularse?</li>
+          <li>¿Cuánto cuesta la <b>carrera completa</b>, con todo incluido?</li>
+          <li>¿Qué becas hay para adultos? ¿Aceptan INAPAM?</li>
+          <li>¿Dónde se hacen las <b>prácticas</b> y el servicio social?</li>
+          <li>¿Toman en cuenta mis diplomados de tanatología?</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="fuentes">
+  <div class="wrap">
+    <p>Esta guía es informativa. Costos, fechas y comisiones cambian: confírmalos antes de pagar o inscribirte. Ilustración generada con IA. Mapa © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p>
+    <details class="more" style="background:transparent;box-shadow:inset 0 0 0 1px oklch(1 0 0 / .2)"><summary style="color:#fff">Fuentes consultadas (diciembre 2026)</summary><div class="inner">
+      <ul class="sources">
+        <li>Udemy: <a href="https://support.udemy.com/hc/en-us/articles/229605008">Reparto de ingresos del instructor</a> · <a href="https://teach.udemy.com/enabling-investment-subscription-terms-update/">Términos de suscripción</a></li>
+        <li>Hotmart: <a href="https://help.hotmart.com/es/article/208298448/">Tarifas de Hotmart</a> · <a href="https://help.hotmart.com/es/article/45578761406477/-por-que-debo-pagar-iva-en-mi-compra-en-mexico-">IVA en México</a> · <a href="https://hotmart.com/es/marketplace/productos/abrazando-el-duelo/N105887302K">Ejemplo de curso de duelo</a></li>
+        <li>YouTube: <a href="https://support.google.com/youtube/answer/72851">Requisitos del Programa de Socios</a> · <a href="https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/">Cambios 2027</a></li>
+        <li>Precios de tanatología en Puebla: <a href="https://www.doctoralia.com.mx/tratamientos-servicios/tanatologia/puebla">Doctoralia, tanatología</a> · <a href="https://www.doctoralia.com.mx/tratamientos-servicios/acompanamiento-tanatologico/puebla">Doctoralia, acompañamiento</a></li>
+        <li>RESICO: <a href="https://www.veritas.org.mx/Ambito-universitario/Ambito-universitario/Resico-2026-beneficios-fiscales-y-riesgos-por-incumplimiento">Resico 2026</a> · <a href="https://praxiumconsultores.com/servicios/contador-para-profesionistas-resico">Costo de contador</a></li>
+        <li>Precios de tanatología en Puebla: <a href="https://www.doctoralia.com.mx/tratamientos-servicios/tanatologia/puebla">Doctoralia, tanatología</a> · <a href="https://www.doctoralia.com.mx/tratamientos-servicios/acompanamiento-tanatologico/puebla">Doctoralia, acompañamiento tanatológico</a></li>
       <li>RESICO: <a href="https://www.veritas.org.mx/Ambito-universitario/Ambito-universitario/Resico-2026-beneficios-fiscales-y-riesgos-por-incumplimiento">Resico 2026 (Veritas)</a> · <a href="https://www.tramitecadigital.com/sat-impuestos-y-empresas/regimenes-fiscales/resico-regimen-simplificado-confianza/">Guía RESICO</a> · <a href="https://praxiumconsultores.com/servicios/contador-para-profesionistas-resico">Costo de contador</a></li>
       <li>Derechos del usuario CONOCER (costos antes de contratar): <a href="https://www.gob.mx/cms/uploads/attachment/file/538804/Carta_de_Derechos_y_Obligaciones_del_Usuario_CONOCER.pdf">Carta de derechos</a></li>
       <li>CESTEM: <a href="https://cestem.mx/">cestem.mx</a> · <a href="https://cestem.mx/reglamento/reglamento.pdf">Reglamento</a> · <a href="https://www.economia.gob.mx/datamexico/es/profile/institution/centro-de-estudios-superiores-tercer-milenio">DataMéxico</a></li>
@@ -592,15 +676,8 @@
       <li>CONOCER EC1818: <a href="https://www.conocer.gob.mx/contenido/publicaciones_dof/2026/segunda_so/EC1818.pdf">Estándar</a> · <a href="https://conocer.gob.mx/renec-registro-nacional-estandares-competencia/">RENEC</a></li>
       <li>Acuerdo 286: <a href="https://dgair.sep.gob.mx/storage/recursos/acuerdo_286/perfiles_aut_2025.pdf">Perfiles autorizados 2025 (SEP)</a> · Ley General de Salud art. 79: <a href="https://mley.mx/LGS/articulo/79/">texto</a></li>
       <li>Maestría en Psicoterapia IBERO Puebla: <a href="https://www.iberopuebla.mx/sites/default/files/2025-12/Convocatoria%20Maestr%C3%ADa%20en%20Psicoterapia%20OT2026.pdf">Convocatoria</a></li>
-    </ul>
+      </ul>
     </div></details>
-  </div>
-</section>
-</main>
-
-<footer>
-  <div class="wrap">
-    Esta guía es informativa. Costos, fechas y planes cambian cada periodo: confírmalo todo directamente con cada escuela antes de inscribirte o pagar. Mapa © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.
   </div>
 </footer>
 
@@ -680,6 +757,7 @@ const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 /* ---- Mapa ---- */
 try{
   const map = L.map("map",{scrollWheelZoom:false}).setView([19.035,-98.225],13);
+  document.getElementById("mapa").addEventListener("toggle",e=>{if(e.target.open)setTimeout(()=>map.invalidateSize(),50);});
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
   const pin = (c,big)=>L.divIcon({className:"",html:`<div style="width:${big?26:20}px;height:${big?26:20}px;border-radius:50%;background:${c};border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)"></div>`,iconSize:[big?26:20,big?26:20],iconAnchor:[big?13:10,big?13:10]});
   L.marker(CASA,{icon:pin(COLORS.casa,true),zIndexOffset:1000}).addTo(map).bindPopup("<b>🏠 Casa</b><br>Col. Bella Vista (ubicación aproximada)");
@@ -719,20 +797,103 @@ const ficha = e => `<div class="card">${MOD_PILL(e.modalidad)}${e.tipo==="rec"?'
 document.getElementById("fichas").innerHTML = ESCUELAS.filter(e=>e.id!=="upaep-ts").sort((a,b)=>a.dist-b.dist).map(ficha).join("");
 document.getElementById("fichasLinea").innerHTML = [ESCUELAS.find(e=>e.id==="upaep-ts"), ...LINEA.map(e=>({...e,dist:null}))].map(ficha).join("");
 
+
+/* ---- Brújula ---- */
+(function(){
+  const form=document.getElementById("quiz"), out=document.getElementById("result"), pend=document.getElementById("pending");
+  function go(){
+    const v=k=>(form.querySelector(`input[name=${k}]:checked`)||{}).value;
+    const a=[v("q1"),v("q2"),v("q3")], left=a.filter(x=>!x).length;
+    if(left){pend.textContent=left===1?"Te falta 1 respuesta.":`Te faltan ${left} respuestas.`;pend.hidden=false;out.classList.remove("show");return;}
+    pend.hidden=true;
+    const [q1,q2,q3]=a, steps=[];
+    if(q1==="si") steps.push('Empieza este mes con <b>sesiones de acompañamiento</b> en persona y por videollamada. <a href="#ganar">Ver servicios y precios</a>.');
+    else steps.push('Sin prisa: empieza con <b>una plática gratis</b> en tu parroquia o un asilo, para probar cómo te sientes. <a href="#ganar">Ver ideas</a>.');
+    steps.push('Sigue el <a href="#plan">plan de 90 días</a> y palomea lo que vayas haciendo.');
+    if(q2==="si") steps.push('Sube <b>un video corto a la semana</b> a Facebook y YouTube para que te conozcan. Cuando tengas unas 300 personas que te siguen, graba tu primer curso en Hotmart. <a href="#enlinea">Ver análisis</a>.');
+    else if(q2==="luego") steps.push('Por ahora, usa internet solo para <b>videollamadas y un grupo por Zoom</b>. Los videos pueden esperar. <a href="#enlinea">Ver opciones</a>.');
+    else steps.push('No necesitas salir en video: un <b>grupo de duelo por Zoom</b> o un <b>cuadernillo PDF</b> funcionan sin grabarte. <a href="#enlinea">Ver opciones</a>.');
+    if(q3==="si") steps.push('Inscríbete a <b>Psicología</b>. Empieza por visitar CESTEM, a pasos de tu casa. <a href="#estudiar">Ver escuelas</a>.');
+    else if(q3==="nose") steps.push('Decide lo de estudiar más adelante. Mientras, <b>certifícate en el EC1818</b>: es rápido y te da respaldo oficial.');
+    else steps.push('No necesitas licenciatura. Tu respaldo será la <b>certificación EC1818</b> y tus recomendaciones.');
+    out.innerHTML=`<h3>Tu camino, Gracie</h3><ol>${steps.map(s=>`<li>${s}</li>`).join("")}</ol>`;
+    out.classList.remove("show");void out.offsetWidth;out.classList.add("show");
+  }
+  form.addEventListener("change",go);
+})();
+
+/* ---- Checklists guardadas ---- */
+(function(){
+  const KEY="gracie-guia-v2"; let st={}; try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  const boxes=[...document.querySelectorAll(".checks input[data-k]")];
+  const plan=boxes.filter(b=>/^p/.test(b.dataset.k));
+  function upd(){const d=plan.filter(b=>b.checked).length,p=Math.round(d/plan.length*100);
+    document.getElementById("pct").textContent=p+"%";document.getElementById("fill").style.transform=`scaleX(${p/100})`;}
+  boxes.forEach(b=>{b.checked=!!st[b.dataset.k];b.addEventListener("change",()=>{st[b.dataset.k]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){};upd();});});
+  upd();
+})();
+
 /* ---- Calculadora ---- */
 (function(){
-  const $=id=>document.getElementById(id), n=id=>Math.max(0,+$(id).value||0);
-  const money=v=>"$"+Math.round(v).toLocaleString("es-MX");
-  function tasa(m){return m<=25000?.01:m<=50000?.011:m<=83333.33?.015:m<=208333.33?.02:.025;}
+  const F=[
+    {h:"En persona o por videollamada"},
+    {id:"ses",l:"Sesiones a la semana",v:4,s:1,max:40},
+    {id:"pre",l:"Precio por sesión",v:450,s:50,max:2000,m:1},
+    {h:"Grupos de duelo"},
+    {id:"gru",l:"Reuniones de grupo al mes",v:2,s:1,max:12},
+    {id:"per",l:"Personas por grupo",v:7,s:1,max:20},
+    {id:"cuo",l:"Cuota por persona",v:200,s:25,max:1000,m:1},
+    {h:"Pláticas y talleres"},
+    {id:"tal",l:"Talleres al mes",v:1,s:1,max:10},
+    {id:"ptal",l:"Precio por taller",v:1500,s:250,max:10000,m:1},
+    {h:"Curso en línea"},
+    {id:"cur",l:"Ventas del curso al mes",v:0,s:1,max:200},
+    {id:"pcur",l:"Precio del curso",v:590,s:50,max:5000,m:1},
+    {seg:"plat",l:"Plataforma",o:[["hot","Hotmart"],["ucup","Udemy con mi cupón"],["uorg","Udemy orgánico"]],v:"hot"},
+    {h:"Gastos"},
+    {id:"gas",l:"Consultorio, transporte, contador, Zoom",v:1500,s:250,max:20000,m:1},
+  ];
+  const val={}, box=document.getElementById("inputs");
+  const money=v=>(v<0?"− ":"")+"$"+Math.abs(Math.round(v)).toLocaleString("es-MX");
+  box.innerHTML=F.map(f=>{
+    if(f.h) return `<h4>${f.h}</h4>`;
+    if(f.seg){val[f.seg]=f.v;return `<div class="stepper" style="flex-wrap:wrap"><span class="lbl">${f.l}</span><div class="seg" role="group" aria-label="${f.l}">${f.o.map(([k,t])=>`<button type="button" data-seg="${f.seg}" data-v="${k}" aria-pressed="${k===f.v}">${t}</button>`).join("")}</div></div>`;}
+    val[f.id]=f.v;
+    return `<div class="stepper"><span class="lbl" id="l_${f.id}">${f.l}</span><div class="ctl"><button type="button" data-id="${f.id}" data-d="-1" aria-label="Menos: ${f.l}">−</button><output id="v_${f.id}" aria-labelledby="l_${f.id}"></output><button type="button" data-id="${f.id}" data-d="1" aria-label="Más: ${f.l}">+</button></div></div>`;
+  }).join("");
+  const def=Object.fromEntries(F.filter(f=>f.id).map(f=>[f.id,f]));
+  box.addEventListener("click",e=>{
+    const b=e.target.closest("button"); if(!b) return;
+    if(b.dataset.seg){val[b.dataset.seg]=b.dataset.v;box.querySelectorAll(`[data-seg=${b.dataset.seg}]`).forEach(x=>x.setAttribute("aria-pressed",x===b));}
+    else{const f=def[b.dataset.id];val[f.id]=Math.min(f.max,Math.max(0,val[f.id]+f.s*+b.dataset.d));}
+    calc();
+  });
+  const tasa=m=>m<=25000?.01:m<=50000?.011:m<=83333.33?.015:m<=208333.33?.02:.025;
+  const C=[["Sesiones","oklch(0.83 0.1 58)"],["Grupos","oklch(0.75 0.09 170)"],["Talleres","oklch(0.9 0.06 90)"],["Curso","oklch(0.7 0.08 250)"]];
   function calc(){
-    const r1=n("c_ses")*4.3*n("c_pre"), r2=n("c_gru")*n("c_per")*n("c_cuo"), r3=n("c_tal")*n("c_ptal");
-    const tot=r1+r2+r3, isr=tot*tasa(tot), g=n("c_gas");
-    $("c_r1").textContent=money(r1);$("c_r2").textContent=money(r2);$("c_r3").textContent=money(r3);
-    $("c_tot").textContent=money(tot);$("c_isr").textContent="− "+money(isr)+" ("+(tasa(tot)*100).toFixed(1)+"%)";
-    $("c_g").textContent="− "+money(g);$("c_net").textContent=money(tot-isr-g);
-    $("c_h").textContent=Math.round(n("c_ses")*4.3+n("c_gru")*2+n("c_tal")*3)+" h";
+    Object.keys(def).forEach(k=>document.getElementById("v_"+k).textContent=def[k].m?money(val[k]):val[k]);
+    const share=val.plat==="hot"?null:val.plat==="ucup"?.97:.37;
+    const curso=val.cur*(share?val.pcur*share:Math.max(0,val.pcur*0.901-18));
+    const r=[val.ses*4.3*val.pre, val.gru*val.per*val.cuo, val.tal*val.ptal, curso];
+    const tot=r.reduce((a,b)=>a+b,0), isr=tot*tasa(tot), net=tot-isr-val.gas;
+    document.getElementById("o_net").textContent=money(net);
+    document.getElementById("o_bars").innerHTML=tot?r.map((x,i)=>`<i style="width:${x/tot*100}%;background:${C[i][1]}"></i>`).join(""):"";
+    document.getElementById("o_leg").innerHTML=C.map((c,i)=>r[i]?`<span><i style="background:${c[1]}"></i>${c[0]}</span>`:"").join("");
+    const h=Math.round(val.ses*4.3+val.gru*2+val.tal*3);
+    document.getElementById("o_rows").innerHTML=[
+      ["Sesiones",money(r[0])],["Grupos",money(r[1])],["Talleres",money(r[2])],["Curso en línea",money(r[3])],
+      ["Ingreso total",money(tot)],["Impuesto RESICO ("+(tasa(tot)*100).toFixed(1)+"%)",money(-isr)],["Gastos",money(-val.gas)],
+      ["Horas de trabajo al mes",h+" h"],["Por hora trabajada",h?money(net/h):"—"]
+    ].map(([a,b])=>`<div class="row"><span>${a}</span><b>${b}</b></div>`).join("");
   }
-  document.querySelectorAll(".calc input").forEach(i=>i.addEventListener("input",calc));calc();
+  calc();
+})();
+
+/* ---- Barra: sección activa ---- */
+(function(){
+  const links=[...document.querySelectorAll(".bar a")];
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const s=e.target.dataset.s;links.forEach(a=>a.classList.toggle("on",a.dataset.s===s));}}),{rootMargin:"-45% 0px -50% 0px"});
+  document.querySelectorAll("[data-s]:not(a)").forEach(el=>io.observe(el));
 })();
 </script>
 </body>
